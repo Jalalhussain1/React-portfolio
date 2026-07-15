@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
+import Button from './Button';
 
 function Contact() {
     const form = useRef();
@@ -177,10 +178,10 @@ function Contact() {
                                 </div>
                             </div>
                             
-                            <button 
+                            <Button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className='w-full bg-[#0ef] text-black px-4 sm:px-6 py-3 sm:py-4 rounded-lg font-semibold hover:bg-[#0ef]/80 transition-all duration-300 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2 text-sm sm:text-base shadow-[0_0_15px_rgba(0,238,255,0.4)]'
+                                fullWidth
                             >
                                 {isSubmitting ? (
                                     <>
@@ -193,7 +194,7 @@ function Contact() {
                                         <span>Send Message</span>
                                     </>
                                 )}
-                            </button>
+                            </Button>
                         </form>
                     </div>
                 </div>

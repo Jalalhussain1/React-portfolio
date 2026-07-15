@@ -48,7 +48,8 @@ function SocialSidebar() {
             
             <div className='group relative'>
                 <a 
-                    href="/JalalHussain.pdf" 
+                    href="/Jalal_Hussain_Resume.pdf"
+                    download="Jalal_Hussain_Resume.pdf"
                     className='flex items-center justify-center w-12 h-12 bg-purple-600 rounded-full hover:bg-purple-700 transition-colors duration-300'
                 >
                     <BsFillPersonLinesFill size={24} className='text-white' />

@@ -51,6 +51,19 @@ body {
   }
 }
 
+@keyframes finger-point {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-finger-point {
+  animation: finger-point 1s ease-in-out infinite;
+}
+
 @keyframes pulse-glow {
   0%, 100% {
     box-shadow: 0 0 20px rgba(236, 72, 153, 0.3);

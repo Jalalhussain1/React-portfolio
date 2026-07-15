@@ -6,6 +6,7 @@ import About from './component/About';
 import Work from './component/Work';
 import Contact from './component/Contact';
 import Skills from './component/Skills';
+import Experience from './component/Experience';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Home />
         <About />
         <Skills />
+        <Experience />
         <Work />
         <Contact />
       </main>

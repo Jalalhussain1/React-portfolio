@@ -32,7 +32,7 @@ function About() {
                                 Who I Am
                             </h3>
                             <p className='text-base sm:text-lg leading-relaxed text-white'>
-                                I'm a BS Computer Science graduate with 1 year of hands-on experience in full-stack web development. 
+                                I'm a BS Computer Science graduate with 2 years of hands-on experience in frontend web development. 
                                 My journey in technology began with a curiosity for how things work, which evolved into a passion 
                                 for building digital solutions that make a difference.
                             </p>
@@ -58,7 +58,7 @@ function About() {
                                     <FaCode className='text-[#0ef] text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Experience</h4>
                                 </div>
-                                <p className='text-white text-sm sm:text-base'>1+ Year Full-Stack Development</p>
+                                <p className='text-white text-sm sm:text-base'>2 Years Frontend Development</p>
                             </div>
                             
                             <div className='bg-transparent rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.3)] hover:shadow-[0_0_30px_rgba(0,238,255,0.5)]'>

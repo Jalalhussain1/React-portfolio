@@ -19,6 +19,7 @@ function Skills() {
                 { name: "CSS", icon: CSS, level: 85 },
                 { name: "JavaScript", icon: JavaScript, level: 85 },
                 { name: "React", icon: ReactIcon, level: 80 },
+                { name: "React Native", icon: ReactIcon, level: 75 },
                 { name: "Tailwind CSS", icon: Tailwind, level: 85 }
             ]
         },

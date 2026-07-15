@@ -3,10 +3,34 @@ import Work1 from '../assets/work1.png';
 import Work2 from '../assets/work2.png';
 import Work3 from '../assets/work3.png';
 import Work4 from '../assets/work4.png';
-import { FaGithub, FaExternalLinkAlt, FaCode, FaLaptop } from 'react-icons/fa';
+import Workonnect from '../assets/work6.png';
+import { FaGithub, FaExternalLinkAlt, FaCode, FaLaptop, FaMobileAlt } from 'react-icons/fa';
+import Button from './Button';
 
 function Work() {
     const projects = [
+        {
+            image: Workonnect,
+            title: "HRMS Web Platform",
+            description: "Worked as a Frontend Developer on an HRMS (Human Resource Management System), where I developed responsive user interfaces and integrated REST APIs. I worked on key HRMS modules including Employee Management, Department, Designation, Leave Management, and Employee Check-in/Check-out (Attendance). I also collaborated with the backend team to ensure smooth functionality and a seamless user experience.",
+            technologies: ["React", "TypeScript", "MUI", "Axios", "Vite"],
+            github: null,
+            live: null,
+            category: "Web",
+            platforms: ["Web"],
+            brandedImage: true
+        },
+        {
+            image: Workonnect,
+            title: "HRMS Mobile App",
+            description: "Worked as a Frontend Developer on an HRMS (Human Resource Management System), where I developed responsive user interfaces and integrated REST APIs. I worked on key HRMS modules including Employee Management, Department, Designation, Leave Management, and Employee Check-in/Check-out (Attendance). I also collaborated with the backend team to ensure smooth functionality and a seamless user experience.",
+            technologies: ["React Native", "TypeScript", "React Navigation", "AsyncStorage"],
+            github: null,
+            live: null,
+            category: "Mobile",
+            platforms: ["Android", "iOS"],
+            brandedImage: true
+        },
         {
             image: Work1,
             title: "GitHub Repository Search",
@@ -61,7 +85,7 @@ function Work() {
                     </h2>
                     <div className='w-20 sm:w-24 h-1 bg-[#0ef] mx-auto rounded-full mb-4 sm:mb-6'></div>
                     <p className='text-base sm:text-xl white max-w-2xl mx-auto px-4'>
-                        A showcase of my recent work, demonstrating my skills in full-stack development and problem-solving
+                        A showcase of my recent work, demonstrating my skills in frontend development and problem-solving
                     </p>
                 </div>
 
@@ -74,19 +98,41 @@ function Work() {
                             style={{animationDelay: `${index * 0.1}s`}}
                         >
                             {/* Project Image */}
-                            <div className='relative overflow-hidden'>
-                                <img 
-                                    src={project.image} 
-                                    alt={project.title} 
-                                    className='w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500' 
-                                />
-                                <div className='absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
+                            <div className={`relative overflow-hidden h-44 sm:h-52 ${
+                                project.brandedImage
+                                    ? 'bg-gradient-to-br from-[#0a1628] via-[#0d2137] to-[#082033] flex items-center justify-center pt-12 sm:pt-14'
+                                    : ''
+                            }`}>
+                                {project.brandedImage ? (
+                                    <div className='relative z-10 mx-6 sm:mx-8 mb-4 w-[85%] max-w-[340px] bg-white rounded-2xl px-6 py-5 sm:px-8 sm:py-6 shadow-[0_0_30px_rgba(0,238,255,0.25)] border border-white/20 group-hover:scale-105 transition-transform duration-500'>
+                                        <img 
+                                            src={project.image} 
+                                            alt={project.title} 
+                                            className='w-full h-12 sm:h-14 object-contain' 
+                                        />
+                                    </div>
+                                ) : (
+                                    <img 
+                                        src={project.image} 
+                                        alt={project.title} 
+                                        className='w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500' 
+                                    />
+                                )}
+                                <div className={`absolute inset-0 bg-gradient-to-t from-black/60 to-transparent transition-opacity duration-300 ${project.brandedImage ? 'opacity-20 group-hover:opacity-40' : 'opacity-0 group-hover:opacity-100'}`}></div>
                                 
                                 {/* Category Badge */}
-                                <div className='absolute top-3 sm:top-4 left-3 sm:left-4'>
+                                <div className='absolute top-3 sm:top-4 left-3 sm:left-4 flex flex-wrap gap-2'>
                                     <span className='px-2 sm:px-3 py-1 bg-[#0ef] text-black text-xs sm:text-sm font-semibold rounded-full shadow-lg'>
                                         {project.category}
                                     </span>
+                                    {project.platforms?.map((platform) => (
+                                        <span
+                                            key={platform}
+                                            className='px-2 sm:px-3 py-1 bg-black/70 text-white text-xs sm:text-sm font-semibold rounded-full border border-[#0ef]/40'
+                                        >
+                                            {platform}
+                                        </span>
+                                    ))}
                                 </div>
                             </div>
 
@@ -119,26 +165,39 @@ function Work() {
                                 </div>
 
                                 {/* Action Buttons */}
-                                <div className='flex flex-col sm:flex-row gap-3 sm:gap-4'>
-                                    <a 
-                                        href={project.github} 
-                                        target='_blank' 
-                                        rel='noopener noreferrer' 
-                                        className='flex-1 bg-gray-800 text-white px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-gray-700 transition-all duration-300 flex items-center justify-center space-x-2 group/btn text-sm sm:text-base shadow-[0_0_10px_rgba(0,238,255,0.2)] border border-[#0ef]/30 hover:border-[#0ef]'
-                                    >
-                                        <FaGithub className='group-hover/btn:scale-110 transition-transform duration-300' />
-                                        <span>View Code</span>
-                                    </a>
-                                    <a 
-                                        href={project.live} 
-                                        target='_blank' 
-                                        rel='noopener noreferrer' 
-                                        className='flex-1 bg-[#0ef] text-black px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-[#0ef]/80 transition-all duration-300 flex items-center justify-center space-x-2 group/btn text-sm sm:text-base font-semibold shadow-[0_0_15px_rgba(0,238,255,0.4)]'
-                                    >
-                                        <FaLaptop className='group-hover/btn:scale-110 transition-transform duration-300' />
-                                        <span>Live Demo</span>
-                                    </a>
-                                </div>
+                                {(project.github || project.live) && (
+                                    <div className='flex flex-col sm:flex-row gap-3 sm:gap-4'>
+                                        {project.github && (
+                                            <Button
+                                                href={project.github}
+                                                target='_blank'
+                                                rel='noopener noreferrer'
+                                                variant='dark'
+                                                size='sm'
+                                                className='flex-1 group/btn'
+                                            >
+                                                <FaGithub className='group-hover/btn:scale-110 transition-transform duration-300' />
+                                                <span>View Code</span>
+                                            </Button>
+                                        )}
+                                        {project.live && (
+                                            <Button
+                                                href={project.live}
+                                                target='_blank'
+                                                rel='noopener noreferrer'
+                                                size='sm'
+                                                className='flex-1 group/btn'
+                                            >
+                                                {project.category === 'Mobile' ? (
+                                                    <FaMobileAlt className='group-hover/btn:scale-110 transition-transform duration-300' />
+                                                ) : (
+                                                    <FaLaptop className='group-hover/btn:scale-110 transition-transform duration-300' />
+                                                )}
+                                                <span>Live Demo</span>
+                                            </Button>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}
@@ -152,13 +211,12 @@ function Work() {
                             I'm always open to discussing new opportunities and exciting projects. 
                             Let's create something amazing together!
                         </p>
-                        <button 
+                        <Button
                             onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
-                            className='inline-flex items-center space-x-2 bg-[#0ef] text-black px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold hover:bg-[#0ef]/80 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base shadow-[0_0_15px_rgba(0,238,255,0.4)]'
                         >
                             <span>Get In Touch</span>
                             <FaExternalLinkAlt />
-                        </button>
+                        </Button>
                     </div>
                 </div>
             </div>

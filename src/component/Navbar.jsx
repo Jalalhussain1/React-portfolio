@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { FaBars, FaTimes } from 'react-icons/fa';
+import { FaDownload, FaHandPointUp } from 'react-icons/fa';
+import Button from './Button';
+
+const RESUME_FILE = '/Jalal_Hussain_Resume.pdf';
+const RESUME_NAME = 'Jalal_Hussain_Resume.pdf';
 
 function Navbar() {
     const [nav, setNav] = useState(false);
@@ -80,6 +84,15 @@ function Navbar() {
                 </li>
                 <li className='relative group'>
                     <button 
+                        onClick={() => scrollToSection('experience')}
+                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
+                    >
+                        Experience
+                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
+                    </button>
+                </li>
+                <li className='relative group'>
+                    <button 
                         onClick={() => scrollToSection('work')}
                         className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
                     >
@@ -96,14 +109,22 @@ function Navbar() {
                         <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
                     </button>
                 </li>
-                <li>
-                    <a 
-                        href="/JalalHussain.pdf" 
-                        download
-                        className='bg-[#0ef] text-black px-6 py-2 rounded-lg font-medium hover:bg-[#0ef]/80 transition-all duration-300 transform hover:scale-105 shadow-[0_0_15px_rgba(0,238,255,0.4)]'
+                <li className='relative'>
+                    <Button
+                        href={RESUME_FILE}
+                        download={RESUME_NAME}
+                        size='nav'
+                        className='font-medium'
                     >
+                        <FaDownload className='text-sm' />
                         Resume
-                    </a>
+                    </Button>
+                    <div className='pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 flex flex-col items-center'>
+                        <FaHandPointUp className='text-[#0ef] text-xl animate-finger-point drop-shadow-[0_0_8px_rgba(0,238,255,0.8)]' />
+                        <span className='text-[10px] text-[#0ef] font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
+                            Download
+                        </span>
+                    </div>
                 </li>
             </ul>
 
@@ -140,6 +161,12 @@ function Navbar() {
                         Skills
                     </button>
                     <button 
+                        onClick={() => scrollToSection('experience')}
+                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
+                    >
+                        Experience
+                    </button>
+                    <button 
                         onClick={() => scrollToSection('work')}
                         className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
                     >
@@ -151,13 +178,17 @@ function Navbar() {
                     >
                         Contact
                     </button>
-                    <a 
-                        href="/JalalHussain.pdf" 
-                        download
-                        className='bg-[#0ef] text-black px-8 py-3 rounded-lg font-medium hover:bg-[#0ef]/80 transition-all duration-300 shadow-[0_0_15px_rgba(0,238,255,0.4)]'
-                    >
-                        Download Resume
-                    </a>
+                    <div className='relative flex flex-col items-center'>
+                        <Button
+                            href={RESUME_FILE}
+                            download={RESUME_NAME}
+                            className='font-medium'
+                        >
+                            <FaDownload />
+                            Download Resume
+                        </Button>
+                        <FaHandPointUp className='text-[#0ef] text-3xl mt-3 animate-finger-point drop-shadow-[0_0_8px_rgba(0,238,255,0.8)]' />
+                    </div>
                 </div>
             </div>
         </div>

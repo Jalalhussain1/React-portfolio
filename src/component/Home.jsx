@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaGithub, FaLinkedin, FaTwitter, FaArrowDown, FaCode, FaLaptop, FaUsers, FaRocket } from 'react-icons/fa';
+import Button from './Button';
 
 function Home() {
     return (
@@ -20,7 +21,7 @@ function Home() {
                                 Hi, I'm <span className='text-[#0ef]'>Jalal Hussain</span>
                             </h1>
                             <h2 className='text-xl sm:text-2xl md:text-3xl lg:text-5xl font-semibold text-gray-300'>
-                                Full-Stack Developer
+                                Frontend Developer
                             </h2>
                             <p className='text-base sm:text-lg md:text-xl text-white max-w-lg mx-auto xl:mx-0 leading-relaxed'>
                                 Passionate about creating innovative web solutions and turning ideas into reality through clean, efficient code.
@@ -29,26 +30,27 @@ function Home() {
 
                         {/* Call to Action Buttons */}
                         <div className='flex flex-col sm:flex-row gap-4 sm:gap-6 pt-6 sm:pt-8 justify-center xl:justify-start'>
-                            <button 
+                            <Button
+                                size="lg"
                                 onClick={() => document.getElementById('work').scrollIntoView({ behavior: 'smooth' })}
-                                className='bg-[#0ef] text-black px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 rounded-lg font-semibold hover:bg-[#0ef]/80 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-3 text-base sm:text-lg shadow-[0_0_15px_rgba(0,238,255,0.4)]'
                             >
                                 <span>View My Work</span>
                                 <FaArrowDown className='animate-bounce text-sm sm:text-base' />
-                            </button>
-                            <button 
+                            </Button>
+                            <Button
+                                variant="outline"
+                                size="lg"
                                 onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
-                                className='border-2 border-[#0ef]/50 text-[#0ef] px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 rounded-lg font-semibold hover:bg-[#0ef]/10 hover:border-[#0ef] transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-3 text-base sm:text-lg shadow-[0_0_10px_rgba(0,238,255,0.2)]'
                             >
                                 <span>Get In Touch</span>
                                 <FaRocket className='text-sm sm:text-base' />
-                            </button>
+                            </Button>
                         </div>
 
                         {/* Stats */}
                         <div className='grid grid-cols-3 gap-4 sm:gap-6 md:gap-8 pt-6 sm:pt-8 md:pt-10'>
                             <div className='text-center'>
-                                <div className='text-2xl sm:text-3xl md:text-4xl font-bold text-[#0ef]'>1+</div>
+                                <div className='text-2xl sm:text-3xl md:text-4xl font-bold text-[#0ef]'>2</div>
                                 <div className='text-sm sm:text-base md:text-lg text-white'>Years Experience</div>
                             </div>
                             <div className='text-center'>
@@ -95,7 +97,7 @@ function Home() {
                                 <div className='space-y-2 sm:space-y-3 text-sm sm:text-base md:text-lg'>
                                     <div className='text-[#0ef] font-mono'>const developer = {`{`}</div>
                                     <div className='text-gray-300 ml-4 sm:ml-6 font-mono'>name: <span className='text-[#0ef]'>'Jalal Hussain'</span>,</div>
-                                    <div className='text-gray-300 ml-4 sm:ml-6 font-mono'>role: <span className='text-[#0ef]'>'Full-Stack Developer'</span>,</div>
+                                    <div className='text-gray-300 ml-4 sm:ml-6 font-mono'>role: <span className='text-[#0ef]'>'Frontend Developer'</span>,</div>
                                     <div className='text-gray-300 ml-4 sm:ml-6 font-mono'>passion: <span className='text-[#0ef]'>'Creating amazing web apps'</span></div>
                                     <div className='text-[#0ef] font-mono'>{`}`};</div>
                                 </div>
