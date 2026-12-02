@@ -7,6 +7,7 @@ import Work from './component/Work';
 import Contact from './component/Contact';
 import Skills from './component/Skills';
 import Experience from './component/Experience';
+import AiAssistant from './component/AiAssistant';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Work />
         <Contact />
       </main>
+      <AiAssistant />
     </div>
   );
 }
