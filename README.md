@@ -1,12 +1,24 @@
-<<<<<<< HEAD
-# React_Protfolio
-=======
-# React + Vite
+# Jalal Hussain — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with **React**, **Vite**, and **Tailwind CSS**, showcasing web and mobile projects, technical experience, a contact form powered by EmailJS, and a client-side voice-enabled AI Portfolio Assistant.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
->>>>>>> b8631b5 (all fail will be added)
+- **Frontend:** React 18, Tailwind CSS, React Icons
+- **Build Tool:** Vite
+- **Contact:** EmailJS (`@emailjs/browser`)
+- **Interactive Features:** Client-side AI Portfolio Assistant (Ask AI + Job Match + Web Speech API voice input/output)
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+## Build & Lint
+
+```bash
+npm run build
+npm run lint
+```

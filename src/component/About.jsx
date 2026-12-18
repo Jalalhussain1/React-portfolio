@@ -1,5 +1,28 @@
-import React from 'react';
 import { FaGraduationCap, FaCode, FaUsers, FaLightbulb } from 'react-icons/fa';
+
+const COMPETENCY_GROUPS = [
+    {
+        title: 'Frontend & Mobile Development',
+        items: [
+            { name: 'React.js', tag: 'Core' },
+            { name: 'React Native', tag: 'Production' },
+            { name: 'TypeScript', tag: 'Production' },
+            { name: 'JavaScript (ES6+)', tag: 'Core' },
+            { name: 'Tailwind CSS & MUI', tag: 'Core' },
+            { name: 'HTML5 / CSS3 / SCSS', tag: 'Core' },
+        ],
+    },
+    {
+        title: 'Backend & Databases',
+        items: [
+            { name: 'Node.js', tag: 'Production' },
+            { name: 'Express.js', tag: 'Production' },
+            { name: 'PostgreSQL', tag: 'Production' },
+            { name: 'RESTful APIs', tag: 'Core' },
+            { name: 'MongoDB & MySQL', tag: 'Familiar' },
+        ],
+    },
+];
 
 function About() {
     return (
@@ -18,8 +41,8 @@ function About() {
                         About <span className='text-[#0ef]'>Me</span>
                     </h2>
                     <div className='w-20 sm:w-24 h-1 bg-[#0ef] mx-auto rounded-full'></div>
-                    <p className='text-base sm:text-xl text-white mt-4 sm:mt-6 max-w-2xl mx-auto px-4'>
-                        Passionate about creating innovative solutions and turning ideas into reality through code
+                    <p className='text-base sm:text-xl text-gray-200 mt-4 sm:mt-6 max-w-2xl mx-auto px-4'>
+                        BS Computer Science graduate crafting responsive web and mobile products with clean architecture
                     </p>
                 </div>
 
@@ -28,141 +51,104 @@ function About() {
                     {/* Left Content - Personal Info */}
                     <div className='space-y-6 sm:space-y-8 animate-fade-in-left'>
                         <div className='space-y-4 sm:space-y-6'>
-                            <h3 className='text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6'>
+                            <h3 className='text-2xl sm:text-3xl font-bold text-white'>
                                 Who I Am
                             </h3>
-                            <p className='text-base sm:text-lg leading-relaxed text-white'>
-                                I'm a BS Computer Science graduate with 2 years of hands-on experience in frontend web development. 
-                                My journey in technology began with a curiosity for how things work, which evolved into a passion 
-                                for building digital solutions that make a difference.
+                            <p className='text-base sm:text-lg leading-relaxed text-gray-200'>
+                                I&apos;m a BS Computer Science graduate from the University of Agriculture, Peshawar (2020–2024) with 2+ years of hands-on experience building production frontend and full-stack web applications.
                             </p>
-                            <p className='text-base sm:text-lg leading-relaxed text-white'>
-                                I specialize in creating seamless user experiences by combining modern frontend technologies 
-                                with robust backend solutions. My approach focuses on writing clean, maintainable code and 
-                                staying current with industry best practices.
+                            <p className='text-base sm:text-lg leading-relaxed text-gray-200'>
+                                I specialize in creating intuitive user interfaces using React, React Native, TypeScript, and Material UI / Tailwind CSS, paired with reliable REST API integrations, Node.js, Express.js, and PostgreSQL.
                             </p>
                         </div>
 
                         {/* Key Highlights */}
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6'>
-                            <div className='bg-transparent rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.3)] hover:shadow-[0_0_30px_rgba(0,238,255,0.5)]'>
-                                <div className='flex items-center space-x-3 mb-3'>
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                                <div className='flex items-center space-x-3 mb-2'>
                                     <FaGraduationCap className='text-[#0ef] text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Education</h4>
                                 </div>
-                                <p className='text-white text-sm sm:text-base'>BS Computer Science</p>
+                                <p className='text-gray-200 text-sm sm:text-base font-medium'>BS Computer Science</p>
+                                <p className='text-gray-400 text-xs sm:text-sm mt-1'>University of Agriculture, Peshawar (2020–2024)</p>
                             </div>
-                            
-                            <div className='bg-transparent rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.3)] hover:shadow-[0_0_30px_rgba(0,238,255,0.5)]'>
-                                <div className='flex items-center space-x-3 mb-3'>
+
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                                <div className='flex items-center space-x-3 mb-2'>
                                     <FaCode className='text-[#0ef] text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Experience</h4>
                                 </div>
-                                <p className='text-white text-sm sm:text-base'>2 Years Frontend Development</p>
+                                <p className='text-gray-200 text-sm sm:text-base font-medium'>2+ Years Production</p>
+                                <p className='text-gray-400 text-xs sm:text-sm mt-1'>TGS &amp; Kalam 4 Solutions</p>
                             </div>
-                            
-                            <div className='bg-transparent rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.3)] hover:shadow-[0_0_30px_rgba(0,238,255,0.5)]'>
-                                <div className='flex items-center space-x-3 mb-3'>
+
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                                <div className='flex items-center space-x-3 mb-2'>
                                     <FaUsers className='text-[#0ef] text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Collaboration</h4>
                                 </div>
-                                <p className='text-white text-sm sm:text-base'>Team Player & Agile Methodologies</p>
+                                <p className='text-gray-200 text-sm sm:text-base font-medium'>Agile &amp; Cross-Team</p>
+                                <p className='text-gray-400 text-xs sm:text-sm mt-1'>Code Reviews, UI/UX &amp; API Sync</p>
                             </div>
-                            
-                            <div className='bg-transparent rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.3)] hover:shadow-[0_0_30px_rgba(0,238,255,0.5)]'>
-                                <div className='flex items-center space-x-3 mb-3'>
+
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                                <div className='flex items-center space-x-3 mb-2'>
                                     <FaLightbulb className='text-[#0ef] text-xl sm:text-2xl' />
-                                    <h4 className='text-lg sm:text-xl font-semibold text-white'>Problem Solving</h4>
+                                    <h4 className='text-lg sm:text-xl font-semibold text-white'>Focus</h4>
                                 </div>
-                                <p className='text-white text-sm sm:text-base'>Analytical & Creative Solutions</p>
+                                <p className='text-gray-200 text-sm sm:text-base font-medium'>Clean &amp; Scalable Code</p>
+                                <p className='text-gray-400 text-xs sm:text-sm mt-1'>Reusable Components &amp; Speed</p>
                             </div>
                         </div>
                     </div>
 
-                    {/* Right Content - Skills Overview */}
+                    {/* Right Content - Technical Expertise */}
                     <div className='space-y-6 sm:space-y-8 animate-fade-in-right'>
-                        <div className='space-y-4 sm:space-y-6'>
-                            <h3 className='text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6'>
-                                Technical Expertise
+                        <div className='space-y-5 sm:space-y-6'>
+                            <h3 className='text-2xl sm:text-3xl font-bold text-white'>
+                                Core Competencies
                             </h3>
-                            
-                            {/* Frontend Skills */}
-                            <div className='space-y-3 sm:space-y-4'>
-                                <h4 className='text-lg sm:text-xl font-semibold text-[#0ef]'>Frontend Development</h4>
-                                <div className='space-y-2 sm:space-y-3'>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>HTML/CSS</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '90%'}}></div>
-                                        </div>
-                                    </div>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>JavaScript</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '85%'}}></div>
-                                        </div>
-                                    </div>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>React</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '80%'}}></div>
-                                        </div>
-                                    </div>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>TypeScript</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '75%'}}></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
 
-                            {/* Backend Skills */}
-                            <div className='space-y-3 sm:space-y-4'>
-                                <h4 className='text-lg sm:text-xl font-semibold text-[#0ef]'>Backend Development</h4>
-                                <div className='space-y-2 sm:space-y-3'>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>Node.js</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '80%'}}></div>
-                                        </div>
-                                    </div>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>Express.js</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '75%'}}></div>
-                                        </div>
-                                    </div>
-                                    <div className='flex justify-between items-center'>
-                                        <span className='text-white text-sm sm:text-base'>PostgreSQL</span>
-                                        <div className='w-24 sm:w-32 bg-gray-700 rounded-full h-2'>
-                                            <div className='bg-[#0ef] h-2 rounded-full' style={{width: '70%'}}></div>
-                                        </div>
+                            {COMPETENCY_GROUPS.map((group) => (
+                                <div
+                                    key={group.title}
+                                    className='bg-black/40 rounded-xl p-5 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.2)] space-y-3'
+                                >
+                                    <h4 className='text-lg sm:text-xl font-semibold text-[#0ef]'>
+                                        {group.title}
+                                    </h4>
+                                    <div className='grid grid-cols-1 sm:grid-cols-2 gap-2.5'>
+                                        {group.items.map((item) => (
+                                            <div
+                                                key={item.name}
+                                                className='flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 border border-[#0ef]/20'
+                                            >
+                                                <span className='text-white text-sm font-medium'>{item.name}</span>
+                                                <span className='text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#0ef]/15 text-[#0ef] border border-[#0ef]/30'>
+                                                    {item.tag}
+                                                </span>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
-                            </div>
+                            ))}
                         </div>
 
                         {/* Personal Qualities */}
-                        <div className='bg-transparent rounded-lg p-4 sm:p-6 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.3)]'>
+                        <div className='bg-black/40 rounded-xl p-5 sm:p-6 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.2)]'>
                             <h4 className='text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-4'>What Drives Me</h4>
-                            <div className='space-y-2 sm:space-y-3'>
-                                <div className='flex items-center space-x-3'>
-                                    <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
-                                    <span className='text-white text-sm sm:text-base'>Continuous learning and staying updated with latest technologies</span>
-                                </div>
-                                <div className='flex items-center space-x-3'>
-                                    <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
-                                    <span className='text-white text-sm sm:text-base'>Writing clean, maintainable, and scalable code</span>
-                                </div>
-                                <div className='flex items-center space-x-3'>
-                                    <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
-                                    <span className='text-white text-sm sm:text-base'>Collaborating effectively in team environments</span>
-                                </div>
-                                <div className='flex items-center space-x-3'>
-                                    <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
-                                    <span className='text-white text-sm sm:text-base'>Solving complex problems with innovative solutions</span>
-                                </div>
+                            <div className='space-y-2.5 sm:space-y-3'>
+                                {[
+                                    'Delivering pixel-perfect, accessible, and responsive interfaces',
+                                    'Writing maintainable, reusable component architecture',
+                                    'Collaborating closely with backend engineers and designers',
+                                    'Continuous learning across modern web & cloud tooling',
+                                ].map((quality) => (
+                                    <div key={quality} className='flex items-center space-x-3'>
+                                        <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
+                                        <span className='text-gray-200 text-sm sm:text-base'>{quality}</span>
+                                    </div>
+                                ))}
                             </div>
                         </div>
                     </div>

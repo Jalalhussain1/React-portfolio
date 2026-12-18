@@ -1,114 +1,101 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FaDownload, FaHandPointUp } from 'react-icons/fa';
 import Button from './Button';
 
 const RESUME_FILE = '/Jalal_Hussain_Resume.pdf';
 const RESUME_NAME = 'Jalal_Hussain_Resume.pdf';
 
+const NAV_ITEMS = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'work', label: 'Work' },
+    { id: 'contact', label: 'Contact' },
+];
+
 function Navbar() {
     const [nav, setNav] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState('home');
 
-    // Handle scroll effect
     useEffect(() => {
         const handleScroll = () => {
-            const isScrolled = window.scrollY > 50;
-            setScrolled(isScrolled);
+            setScrolled(window.scrollY > 50);
+
+            const scrollPos = window.scrollY + 140;
+            for (let i = NAV_ITEMS.length - 1; i >= 0; i -= 1) {
+                const sectionEl = document.getElementById(NAV_ITEMS[i].id);
+                if (sectionEl && sectionEl.offsetTop <= scrollPos) {
+                    setActiveSection(NAV_ITEMS[i].id);
+                    break;
+                }
+            }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Smooth scroll function
     const scrollToSection = (sectionId) => {
         const element = document.getElementById(sectionId);
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
         }
-        setNav(false); // Close mobile menu
+        setActiveSection(sectionId);
+        setNav(false);
     };
 
-    // Toggle the nav state
-    const handleClick = () => setNav(!nav);
+    const handleClick = () => setNav((prev) => !prev);
 
     return (
-        <div className={`fixed w-full h-[80px] flex justify-between items-center px-4 z-[9999] transition-all backdrop-blur-sm duration-300 ${
-            scrolled 
-                ? 'bg-black/20 shadow-2xl border-b border-[#0ef]/20' 
-                : 'bg-transparent'
-        }`}>
+        <nav
+            className={`fixed w-full h-[80px] flex justify-between items-center px-4 sm:px-8 z-[9999] transition-all backdrop-blur-md duration-300 ${
+                scrolled
+                    ? 'bg-black/75 shadow-2xl border-b border-[#0ef]/20'
+                    : 'bg-transparent'
+            }`}
+        >
             {/* Logo */}
             <div className='flex items-center'>
-                <button 
+                <button
+                    type="button"
                     onClick={() => scrollToSection('home')}
-                    className='flex items-center space-x-2 group cursor-pointer'
+                    className='flex items-center space-x-2.5 group cursor-pointer'
                 >
-                    <div className='w-10 h-10 bg-[#0ef] rounded-lg flex items-center justify-center shadow-lg'>
+                    <div className='w-10 h-10 bg-[#0ef] rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(0,238,255,0.4)]'>
                         <span className='text-black font-bold text-lg'>JH</span>
                     </div>
-                    <h1 className='font-bold text-2xl text-white group-hover:text-[#0ef] transition-colors duration-300'>
+                    <span className='font-bold text-xl sm:text-2xl text-white group-hover:text-[#0ef] transition-colors duration-300'>
                         Jalal Hussain
-                    </h1>
+                    </span>
                 </button>
             </div>
 
             {/* Desktop Menu */}
-            <ul className='hidden md:flex items-center space-x-8'>
-                <li className='relative group'>
-                    <button 
-                        onClick={() => scrollToSection('home')}
-                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Home
-                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
-                    </button>
-                </li>
-                <li className='relative group'>
-                    <button 
-                        onClick={() => scrollToSection('about')}
-                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        About
-                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
-                    </button>
-                </li>
-                <li className='relative group'>
-                    <button 
-                        onClick={() => scrollToSection('skills')}
-                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Skills
-                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
-                    </button>
-                </li>
-                <li className='relative group'>
-                    <button 
-                        onClick={() => scrollToSection('experience')}
-                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Experience
-                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
-                    </button>
-                </li>
-                <li className='relative group'>
-                    <button 
-                        onClick={() => scrollToSection('work')}
-                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Work
-                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
-                    </button>
-                </li>
-                <li className='relative group'>
-                    <button 
-                        onClick={() => scrollToSection('contact')}
-                        className='text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Contact
-                        <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-[#0ef] group-hover:w-full transition-all duration-300'></span>
-                    </button>
-                </li>
+            <ul className='hidden md:flex items-center space-x-7 lg:space-x-8'>
+                {NAV_ITEMS.map((item) => {
+                    const isActive = activeSection === item.id;
+                    return (
+                        <li key={item.id} className='relative group'>
+                            <button
+                                type="button"
+                                onClick={() => scrollToSection(item.id)}
+                                className={`transition-colors duration-300 font-medium ${
+                                    isActive ? 'text-[#0ef]' : 'text-gray-300 hover:text-[#0ef]'
+                                }`}
+                            >
+                                {item.label}
+                                <span
+                                    className={`absolute -bottom-1 left-0 h-0.5 bg-[#0ef] transition-all duration-300 ${
+                                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                                    }`}
+                                ></span>
+                            </button>
+                        </li>
+                    );
+                })}
                 <li className='relative'>
                     <Button
                         href={RESUME_FILE}
@@ -129,56 +116,39 @@ function Navbar() {
             </ul>
 
             {/* Mobile Menu Button */}
-            <div onClick={handleClick} className='md:hidden z-10 cursor-pointer '>
-                <div className={`w-6 h-6 flex flex-col justify-around transition-all duration-300 ${nav ? 'rotate-90' : ''}`}>
+            <button
+                type="button"
+                onClick={handleClick}
+                aria-label={nav ? 'Close navigation menu' : 'Open navigation menu'}
+                className='md:hidden z-10 cursor-pointer p-2'
+            >
+                <div className={`w-6 h-5 flex flex-col justify-between transition-all duration-300 ${nav ? 'rotate-90' : ''}`}>
                     <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'rotate-45 translate-y-2' : ''}`}></span>
                     <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'opacity-0' : ''}`}></span>
                     <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? '-rotate-45 -translate-y-2' : ''}`}></span>
                 </div>
-            </div>
+            </button>
 
             {/* Mobile Menu */}
-            <div className={`md:hidden fixed top-0 left-0 w-full h-screen bg-black/30 mt-20 transition-transform duration-300 z-[9998] ${
-                nav ? 'translate-x-0' : 'translate-x-full'
-            }`}>
-                <div className='flex flex-col justify-center backdrop-blur-lg bg-black/30 items-center h-full  space-y-8'>
-                    <button 
-                        onClick={() => scrollToSection('home')}
-                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Home
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('about')}
-                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        About
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('skills')}
-                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Skills
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('experience')}
-                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Experience
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('work')}
-                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Work
-                    </button>
-                    <button 
-                        onClick={() => scrollToSection('contact')}
-                        className='text-4xl text-gray-300 hover:text-[#0ef] transition-colors duration-300 font-medium'
-                    >
-                        Contact
-                    </button>
-                    <div className='relative flex flex-col items-center'>
+            <div
+                className={`md:hidden fixed top-[80px] left-0 w-full h-[calc(100vh-80px)] bg-black/90 backdrop-blur-lg transition-transform duration-300 z-[9998] ${
+                    nav ? 'translate-x-0' : 'translate-x-full'
+                }`}
+            >
+                <div className='flex flex-col justify-center items-center h-full space-y-7'>
+                    {NAV_ITEMS.map((item) => (
+                        <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => scrollToSection(item.id)}
+                            className={`text-3xl transition-colors duration-300 font-medium ${
+                                activeSection === item.id ? 'text-[#0ef]' : 'text-gray-300 hover:text-[#0ef]'
+                            }`}
+                        >
+                            {item.label}
+                        </button>
+                    ))}
+                    <div className='relative flex flex-col items-center mt-2'>
                         <Button
                             href={RESUME_FILE}
                             download={RESUME_NAME}
@@ -191,7 +161,7 @@ function Navbar() {
                     </div>
                 </div>
             </div>
-        </div>
+        </nav>
     );
 }
 

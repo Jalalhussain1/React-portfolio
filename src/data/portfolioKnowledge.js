@@ -1,71 +1,75 @@
 export const portfolioProfile = {
     name: 'Jalal Hussain',
-    role: 'Frontend Developer',
-    education: 'BS Computer Science',
-    experienceYears: '2 Years',
+    role: 'Frontend & React Native Developer',
+    education: 'BS Computer Science — University of Agriculture, Peshawar (2020–2024)',
+    experienceYears: '2+ Years',
     projectsCount: '10+',
-    satisfaction: '100%',
     email: 'hussainjalalcs@gmail.com',
-    location: 'Available for remote work worldwide',
+    location: 'Available for remote & full-time roles worldwide',
     responseTime: 'Usually within 24 hours',
     resumeUrl: '/Jalal_Hussain_Resume.pdf',
     resumeFileName: 'Jalal_Hussain_Resume.pdf',
     github: 'https://github.com/Jalalhussain1',
     linkedin: 'https://www.linkedin.com/in/jalal-hussain-9b13262b1/',
     summary:
-        "I'm a BS Computer Science graduate with 2 years of hands-on experience in frontend web and mobile development, building responsive interfaces with React, React Native, TypeScript, and integrating REST APIs and backend services.",
+        "I'm a BS Computer Science graduate from the University of Agriculture, Peshawar with 2+ years of hands-on experience in frontend web and mobile development, building responsive interfaces with React, React Native, TypeScript, Material UI, Tailwind CSS, and integrating Node.js, Express.js, and PostgreSQL APIs.",
 };
 
 export const portfolioSkills = {
     frontend: [
-        { name: 'HTML', level: 90, aliases: ['html', 'html5'] },
-        { name: 'CSS', level: 85, aliases: ['css', 'css3'] },
-        { name: 'JavaScript', level: 85, aliases: ['javascript', 'js', 'es6'] },
-        { name: 'React', level: 80, aliases: ['react', 'reactjs', 'react.js'] },
-        { name: 'React Native', level: 75, aliases: ['react native', 'react-native', 'mobile', 'android', 'ios'] },
-        { name: 'TypeScript', level: 75, aliases: ['typescript', 'ts'] },
-        { name: 'Tailwind CSS', level: 85, aliases: ['tailwind', 'tailwindcss'] },
-        { name: 'MUI', level: 75, aliases: ['mui', 'material ui'] },
-        { name: 'Bootstrap', level: 80, aliases: ['bootstrap'] },
-        { name: 'Vite', level: 80, aliases: ['vite'] },
+        { name: 'HTML5', tier: 'Core Stack', aliases: ['html', 'html5'] },
+        { name: 'CSS3 & SCSS', tier: 'Core Stack', aliases: ['css', 'css3', 'scss', 'sass'] },
+        { name: 'JavaScript', tier: 'Core Stack', aliases: ['javascript', 'js', 'es6'] },
+        { name: 'React', tier: 'Core Stack', aliases: ['react', 'reactjs', 'react.js'] },
+        { name: 'React Native', tier: 'Production', aliases: ['react native', 'react-native', 'mobile', 'android', 'ios'] },
+        { name: 'TypeScript', tier: 'Production', aliases: ['typescript', 'ts'] },
+        { name: 'Tailwind CSS', tier: 'Core Stack', aliases: ['tailwind', 'tailwindcss'] },
+        { name: 'Material UI (MUI)', tier: 'Production', aliases: ['mui', 'material ui', 'material-ui'] },
+        { name: 'Bootstrap', tier: 'Proficient', aliases: ['bootstrap'] },
+        { name: 'Vite', tier: 'Core Stack', aliases: ['vite'] },
     ],
     backend: [
-        { name: 'Node.js', level: 80, aliases: ['node', 'nodejs', 'node.js'] },
-        { name: 'Express.js', level: 75, aliases: ['express', 'expressjs', 'express.js'] },
-        { name: 'PostgreSQL', level: 70, aliases: ['postgres', 'postgresql', 'sql', 'database'] },
-        { name: 'REST APIs', level: 85, aliases: ['rest', 'rest api', 'rest apis', 'api', 'apis', 'axios'] },
-        { name: 'MongoDB', level: 60, aliases: ['mongodb', 'mongo'], learning: true },
+        { name: 'Node.js', tier: 'Production', aliases: ['node', 'nodejs', 'node.js'] },
+        { name: 'Express.js', tier: 'Production', aliases: ['express', 'expressjs', 'express.js'] },
+        { name: 'PostgreSQL', tier: 'Production', aliases: ['postgres', 'postgresql', 'sql', 'database'] },
+        { name: 'REST APIs', tier: 'Core Stack', aliases: ['rest', 'rest api', 'rest apis', 'api', 'apis', 'axios'] },
+        { name: 'MySQL', tier: 'Familiar', aliases: ['mysql'] },
+        { name: 'MongoDB', tier: 'Familiar', aliases: ['mongodb', 'mongo'] },
+        { name: 'Python', tier: 'Familiar', aliases: ['python'] },
     ],
     toolsAndPractices: [
-        { name: 'Git & GitHub', level: 85, aliases: ['git', 'github', 'version control'] },
-        { name: 'Agile / Scrum', level: 80, aliases: ['agile', 'scrum', 'team'] },
-        { name: 'Responsive Design', level: 90, aliases: ['responsive', 'ui/ux', 'ui', 'ux'] },
-        { name: 'Debugging & Testing', level: 80, aliases: ['debugging', 'testing', 'debug', 'test'] },
+        { name: 'Git & GitHub', tier: 'Daily Use', aliases: ['git', 'github', 'version control'] },
+        { name: 'Figma', tier: 'Design Sync', aliases: ['figma', 'ui/ux'] },
+        { name: 'Agile / Scrum', tier: 'Team Workflow', aliases: ['agile', 'scrum', 'team'] },
+        { name: 'Responsive Design', tier: 'Core Stack', aliases: ['responsive'] },
+        { name: 'Debugging & Code Reviews', tier: 'Daily Use', aliases: ['debugging', 'testing', 'debug', 'test', 'code review'] },
     ],
-    currentlyLearning: ['AWS', 'Docker', 'Next.js', 'GraphQL', 'MongoDB'],
+    currentlyLearning: ['Next.js', 'AWS', 'Docker', 'GraphQL'],
 };
 
 export const portfolioExperience = [
     {
-        role: 'Software Developer',
-        company: 'Kalam 4 Solutions',
-        duration: '1 Year',
-        summary: 'Developed and maintained responsive web applications with REST API integration and performance optimization.',
+        role: 'HRMS Frontend Developer',
+        company: 'TransGlobal Services (TGS)',
+        duration: '06/2025 – Present',
+        location: 'Lahore, Pakistan',
+        summary: 'Leading frontend development across the Human Resource Management System (HRMS) web and mobile applications.',
         highlights: [
-            'Built user-friendly, responsive web interfaces focused on performance and usability.',
-            'Integrated REST APIs and implemented dynamic frontend functionality.',
-            'Collaborated with designers and backend developers, fixed bugs, and ensured cross-browser compatibility.',
+            'Built responsive UIs for HRMS Web (React, TypeScript, MUI) and Mobile (React Native).',
+            'Integrated REST APIs for Employee Management, Department, Designation, Leave Management, and Attendance (Check-in/Check-out).',
+            'Implemented reusable UI components and collaborated closely with backend engineers for stable releases.',
         ],
     },
     {
-        role: 'Frontend Developer',
-        company: 'TransGlobal Services',
-        duration: '1 Year',
-        summary: 'Worked on the HRMS (Human Resource Management System) web and mobile application projects.',
+        role: 'Software Engineer',
+        company: 'Kalam 4 Solutions',
+        duration: '07/2024 – 04/2025',
+        location: 'Islamabad, Pakistan',
+        summary: 'Developed high-performance frontends and full-stack RESTful API integrations in a microservices architecture.',
         highlights: [
-            'Built responsive and interactive UIs for web and mobile apps using React, React Native, and TypeScript.',
-            'Integrated REST APIs for Employee Management, Department, Designation, Leave Management, and Attendance (Check-in/Check-out).',
-            'Built reusable UI components and participated in testing, debugging, and deployment.',
+            'Built pixel-perfect React.js, TypeScript, Material UI, and CSS/SCSS frontends with Figma design specs.',
+            'Built and integrated RESTful APIs using Node.js, Express.js, and PostgreSQL.',
+            'Participated in code reviews and refactoring to reduce frontend bugs and improve maintainability.',
         ],
     },
 ];
@@ -76,14 +80,21 @@ export const portfolioProjects = [
         category: 'Web',
         technologies: ['React', 'TypeScript', 'MUI', 'Axios', 'Vite'],
         description:
-            'Human Resource Management System web app covering Employee Management, Department, Designation, Leave Management, and Attendance Check-in/Check-out with REST API integration.',
+            'Enterprise Human Resource Management web portal covering Employee Management, Department, Designation, Leave Approvals, and Attendance tracking.',
     },
     {
         title: 'HRMS Mobile App',
         category: 'Mobile (Android & iOS)',
         technologies: ['React Native', 'TypeScript', 'React Navigation', 'AsyncStorage'],
         description:
-            'Cross-platform HRMS mobile application for employee workflows, leave tracking, and attendance check-in/check-out.',
+            'Cross-platform Android and iOS HRMS mobile application for employee profiles, leave workflows, and daily attendance check-in/check-out.',
+    },
+    {
+        title: 'SmartCashFlow',
+        category: 'Full-Stack FinTech',
+        technologies: ['React.js', 'Material UI', 'Node.js', 'Express.js', 'PostgreSQL'],
+        description:
+            'Receivables management automation platform achieving 90%+ early receivables settlement and a 30% reduction in management overhead.',
     },
     {
         title: 'GitHub Repository Search',
@@ -94,24 +105,16 @@ export const portfolioProjects = [
         github: 'https://github.com/Jalalhussain1/github-repo-Search',
     },
     {
-        title: 'Bootstrap Portfolio',
-        category: 'Frontend',
-        technologies: ['Bootstrap', 'HTML', 'CSS', 'JavaScript'],
-        description: 'Responsive mobile-first portfolio website built with Bootstrap and smooth animations.',
-        live: 'https://jalalhussain1.github.io/bootstrap/',
-        github: 'https://github.com/Jalalhussain1/bootstrap',
-    },
-    {
-        title: 'JavaScript Stack Application',
+        title: 'Authentication & Stack App',
         category: 'Full-Stack',
         technologies: ['JavaScript', 'Node.js', 'Express', 'MongoDB'],
-        description: 'Full-stack JavaScript app featuring user authentication, data management, and responsive UI.',
+        description: 'Full-stack JavaScript app featuring user authentication, backend persistence, and responsive UI.',
     },
     {
-        title: 'API Integration Project',
+        title: 'API Integration Explorer',
         category: 'Frontend',
         technologies: ['JavaScript', 'REST APIs', 'HTML', 'CSS'],
-        description: 'Demonstrates RESTful API consumption, data handling, and dynamic content rendering.',
+        description: 'Demonstrates asynchronous RESTful API consumption, data handling, and dynamic rendering.',
         live: 'https://jalalhussain1.github.io/Api-Calling/',
         github: 'https://github.com/Jalalhussain1/Api-Calling.git',
     },
@@ -120,6 +123,7 @@ export const portfolioProjects = [
 export const quickPrompts = [
     { label: 'Experience', query: 'Tell me about Jalal experience' },
     { label: 'HRMS Project', query: 'Explain the HRMS web and mobile projects' },
+    { label: 'SmartCashFlow', query: 'Tell me about SmartCashFlow project' },
     { label: 'Tech Stack', query: 'What are Jalal technical skills?' },
     { label: 'Hire / Contact', query: 'How can I contact or hire Jalal?' },
     { label: 'Resume', query: 'Can I download his resume?' },
@@ -170,7 +174,6 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Greetings
     if (
         includesAny(query, [
             'hi',
@@ -188,7 +191,7 @@ export function generateAssistantReply(rawQuery) {
         query.split(' ').length <= 5
     ) {
         return {
-            text: `Hello! I'm Jalal Hussain's Portfolio Assistant. You can ask me about his **2 years of experience**, **HRMS Web & Mobile projects**, **React / React Native / TypeScript skills**, or **how to contact him**.`,
+            text: `Hello! I'm Jalal Hussain's Portfolio Assistant. Ask me about his **2+ years of experience** (TGS & Kalam 4 Solutions), **HRMS Web & Mobile**, **SmartCashFlow**, **React / React Native / TypeScript skills**, or **how to hire him**.`,
             actions: [
                 { label: 'View Projects', type: 'scroll', target: 'work' },
                 { label: 'Download Resume', type: 'download', href: portfolioProfile.resumeUrl },
@@ -196,10 +199,9 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Resume / CV
     if (includesAny(query, ['resume', 'cv', 'download', 'pdf', 'biodata'])) {
         return {
-            text: `You can download Jalal Hussain's resume directly using the button below. It summarizes his BS Computer Science education, 2 years of experience at Kalam 4 Solutions & TransGlobal Services, and full tech stack.`,
+            text: `You can download Jalal Hussain's resume directly below. It covers his **BS Computer Science** degree (University of Agriculture, Peshawar), work at **TransGlobal Services** & **Kalam 4 Solutions**, and his full-stack & mobile projects.`,
             actions: [
                 { label: 'Download Resume (PDF)', type: 'download', href: portfolioProfile.resumeUrl },
                 { label: 'View Experience', type: 'scroll', target: 'experience' },
@@ -207,7 +209,6 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Contact / Hire / Availability / Remote
     if (
         includesAny(query, [
             'contact',
@@ -229,7 +230,7 @@ export function generateAssistantReply(rawQuery) {
         !includesAny(query, ['github repo', 'github repository'])
     ) {
         return {
-            text: `Jalal is **available for remote work worldwide** and usually responds **within 24 hours**.\n\n• **Email:** ${portfolioProfile.email}\n• **GitHub:** github.com/Jalalhussain1\n• **LinkedIn:** linkedin.com/in/jalal-hussain-9b13262b1\n\nYou can also send a direct message from the Contact form below.`,
+            text: `Jalal is **available for remote & full-time opportunities** and usually responds **within 24 hours**.\n\n• **Email:** ${portfolioProfile.email}\n• **GitHub:** github.com/Jalalhussain1\n• **LinkedIn:** linkedin.com/in/jalal-hussain-9b13262b1\n\nYou can also reach out directly via the Contact form.`,
             actions: [
                 { label: 'Go to Contact Form', type: 'scroll', target: 'contact' },
                 { label: 'Download Resume', type: 'download', href: portfolioProfile.resumeUrl },
@@ -237,10 +238,17 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // HRMS specific
-    if (includesAny(query, ['hrms', 'human resource', 'attendance', 'leave management', 'transglobal'])) {
+    if (includesAny(query, ['smartcashflow', 'cashflow', 'receivables', 'fintech'])) {
         return {
-            text: `At **TransGlobal Services**, Jalal worked as a **Frontend Developer** on both the **HRMS Web Platform** (React, TypeScript, MUI, Axios, Vite) and **HRMS Mobile App** (React Native, TypeScript, React Navigation, AsyncStorage).\n\nHe built responsive UIs and integrated REST APIs for Employee Management, Department, Designation, Leave Management, and Attendance (Check-in/Check-out).`,
+            text: `**SmartCashFlow** is a full-stack receivables automation platform built with **React.js, Material UI, Node.js, Express.js, and PostgreSQL**.\n\nIt automates receivables workflows to improve collection rates — achieving **90%+ early receivables payment** and a **30% reduction in management overhead**.`,
+            actions: [{ label: 'See in Projects', type: 'scroll', target: 'work' }],
+        };
+    }
+
+    if (includesAny(query, ['hrms', 'human resource', 'attendance', 'leave management', 'transglobal', 'tgs'])) {
+        return {
+            text: `At **TransGlobal Services (TGS)** (` +
+                `06/2025 – Present, Lahore), Jalal works as an **HRMS Frontend Developer** across both the **HRMS Web Platform** (React, TypeScript, MUI, Axios, Vite) and **HRMS Mobile App** (React Native, TypeScript, React Navigation, AsyncStorage).\n\nHe implemented responsive UIs and REST API integrations for Employee Management, Department, Designation, Leave Management, and Check-in/Check-out Attendance.`,
             actions: [
                 { label: 'See HRMS in Projects', type: 'scroll', target: 'work' },
                 { label: 'See Experience', type: 'scroll', target: 'experience' },
@@ -248,15 +256,13 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Kalam 4 Solutions specific
     if (includesAny(query, ['kalam', 'kalam 4'])) {
         return {
-            text: `At **Kalam 4 Solutions** (1 Year), Jalal worked as a **Software Developer**. He built and maintained responsive web applications, integrated REST APIs, collaborated with designers and backend teams, fixed bugs, and optimized cross-browser performance.`,
+            text: `At **Kalam 4 Solutions** (07/2024 – 04/2025, Islamabad), Jalal worked as a **Software Engineer**. He built React.js, TypeScript, Material UI, and CSS/SCSS frontends from Figma specs, built/integrated RESTful APIs with **Node.js, Express.js, and PostgreSQL**, and participated in code reviews.`,
             actions: [{ label: 'Go to Experience', type: 'scroll', target: 'experience' }],
         };
     }
 
-    // Education / About / Who is Jalal
     if (
         includesAny(query, [
             'who',
@@ -276,7 +282,7 @@ export function generateAssistantReply(rawQuery) {
         !includesAny(query, ['skill', 'stack', 'project', 'experience', 'work', 'contact'])
     ) {
         return {
-            text: `**${portfolioProfile.name}** is a **${portfolioProfile.role}** with a **${portfolioProfile.education}** degree and **${portfolioProfile.experienceYears}** of professional experience (${portfolioProfile.projectsCount} projects completed).\n\n${portfolioProfile.summary}`,
+            text: `**${portfolioProfile.name}** is a **${portfolioProfile.role}** with a **${portfolioProfile.education}** and **${portfolioProfile.experienceYears}** of professional experience.\n\n${portfolioProfile.summary}`,
             actions: [
                 { label: 'About Section', type: 'scroll', target: 'about' },
                 { label: 'View Skills', type: 'scroll', target: 'skills' },
@@ -284,18 +290,17 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Specific skill query
     const mentionedSkills = findMentionedSkills(query);
     if (
         mentionedSkills.length > 0 &&
         !includesAny(query, ['all skills', 'tech stack', 'technologies', 'skills list'])
     ) {
         const skillLines = mentionedSkills
-            .map((s) => `• **${s.name}** — Proficiency: ${s.level}%${s.learning ? ' (Expanding)' : ''}`)
+            .map((s) => `• **${s.name}** (${s.tier})`)
             .join('\n');
 
         return {
-            text: `Yes! Jalal has hands-on experience with:\n\n${skillLines}\n\nHe has applied these across production web/mobile apps (including the HRMS Web & Mobile platforms) and full-stack JavaScript projects.`,
+            text: `Yes! Jalal works with:\n\n${skillLines}\n\nHe has applied these across production apps including **HRMS Web & Mobile** and **SmartCashFlow**.`,
             actions: [
                 { label: 'View Full Skills', type: 'scroll', target: 'skills' },
                 { label: 'View Projects', type: 'scroll', target: 'work' },
@@ -303,10 +308,9 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Experience
     if (includesAny(query, ['experience', 'work history', 'company', 'companies', 'career', 'years', 'tajurba'])) {
         return {
-            text: `Jalal has **2 years of professional experience**:\n\n1. **Frontend Developer — TransGlobal Services (1 Year):** Built the HRMS Web Platform (React, TypeScript, MUI) and HRMS Mobile App (React Native) with full REST API integration.\n2. **Software Developer — Kalam 4 Solutions (1 Year):** Built responsive web applications, integrated REST APIs, and optimized frontend performance.`,
+            text: `Jalal has **2+ years of professional experience**:\n\n1. **HRMS Frontend Developer — TransGlobal Services (06/2025 – Present, Lahore):** Building the HRMS Web (React, TypeScript, MUI) and Mobile App (React Native) with REST API integration.\n2. **Software Engineer — Kalam 4 Solutions (07/2024 – 04/2025, Islamabad):** Built React/TypeScript/MUI frontends and Node.js/Express/PostgreSQL APIs.`,
             actions: [
                 { label: 'Go to Experience', type: 'scroll', target: 'experience' },
                 { label: 'Download Resume', type: 'download', href: portfolioProfile.resumeUrl },
@@ -314,33 +318,29 @@ export function generateAssistantReply(rawQuery) {
         };
     }
 
-    // Projects / Work
     if (includesAny(query, ['project', 'projects', 'work', 'portfolio', 'built', 'build', 'demo', 'apps', 'app'])) {
         return {
-            text: `Jalal has completed **10+ projects**, including:\n\n• **HRMS Web Platform** (React, TypeScript, MUI, Axios, Vite)\n• **HRMS Mobile App** (React Native, TypeScript, Android & iOS)\n• **GitHub Repository Search** (JavaScript, GitHub API)\n• **JavaScript Stack App** (Node.js, Express, MongoDB)\n• **API Integration & Bootstrap Portfolios**`,
+            text: `Jalal's featured projects include:\n\n• **HRMS Web Platform** (React, TypeScript, MUI, Axios, Vite)\n• **HRMS Mobile App** (React Native, TypeScript, Android & iOS)\n• **SmartCashFlow** (React.js, Material UI, Node.js, Express.js, PostgreSQL)\n• **GitHub Repository Search** & **API Integration Explorer** (Live demos available)`,
             actions: [{ label: 'Explore Projects', type: 'scroll', target: 'work' }],
         };
     }
 
-    // Skills / Tech Stack
     if (includesAny(query, ['skill', 'skills', 'stack', 'tech', 'technology', 'technologies', 'framework', 'language', 'backend', 'frontend'])) {
         return {
-            text: `Here is Jalal's core tech stack:\n\n• **Frontend & Mobile:** React (80%), React Native (75%), TypeScript (75%), JavaScript (85%), Tailwind CSS (85%), HTML/CSS (90%), MUI, Vite\n• **Backend & DB:** Node.js (80%), Express.js (75%), PostgreSQL (70%), REST APIs\n• **Tools & Learning:** Git/GitHub, Agile/Scrum, plus exploring AWS, Docker, Next.js, GraphQL & MongoDB.`,
+            text: `Here is Jalal's core tech stack:\n\n• **Frontend & Mobile:** React, React Native, TypeScript, JavaScript, Tailwind CSS, Material UI (MUI), HTML5/CSS3/SCSS, Bootstrap\n• **Backend & Databases:** Node.js, Express.js, PostgreSQL, RESTful APIs, MySQL, MongoDB, Python\n• **Tools & Design:** Git/GitHub, Figma, Vite, Agile/Scrum`,
             actions: [{ label: 'View Skills Section', type: 'scroll', target: 'skills' }],
         };
     }
 
-    // Currently learning / future
     if (includesAny(query, ['learn', 'learning', 'aws', 'docker', 'next', 'nextjs', 'graphql'])) {
         return {
-            text: `Alongside his core React, React Native, and Node.js stack, Jalal is actively expanding into **${portfolioSkills.currentlyLearning.join(', ')}**.`,
+            text: `Alongside his production React, React Native, TypeScript, and Node.js stack, Jalal is actively exploring **${portfolioSkills.currentlyLearning.join(', ')}**.`,
             actions: [{ label: 'View Skills Section', type: 'scroll', target: 'skills' }],
         };
     }
 
-    // Default helpful fallback
     return {
-        text: `I specialize in answering questions about **Jalal Hussain's portfolio**.\n\nTry asking about:\n• **Experience** (Kalam 4 Solutions & TransGlobal Services)\n• **HRMS Web & Mobile projects**\n• **Skills** (React, React Native, TypeScript, Node.js, PostgreSQL)\n• **Contact & Resume** — or switch to the **Job Match** tab to compare a job description!`,
+        text: `I specialize in answering questions about **Jalal Hussain's portfolio**.\n\nTry asking about:\n• **Experience** (TransGlobal Services & Kalam 4 Solutions)\n• **HRMS Web & Mobile** or **SmartCashFlow**\n• **Skills** (React, React Native, TypeScript, Node.js, PostgreSQL)\n• **Contact & Resume** — or switch to the **Job Match** tab to compare a job description!`,
         actions: [
             { label: 'View Projects', type: 'scroll', target: 'work' },
             { label: 'Contact Jalal', type: 'scroll', target: 'contact' },
@@ -371,7 +371,6 @@ export function analyzeJobDescription(rawJd) {
     });
 
     const commonUnlistedTerms = [
-        { name: 'Python', pattern: /\bpython\b/i },
         { name: 'Java', pattern: /\bjava\b/i },
         { name: 'Angular', pattern: /\bangular\b/i },
         { name: 'Vue.js', pattern: /\bvue(\.?js)?\b/i },
@@ -388,7 +387,18 @@ export function analyzeJobDescription(rawJd) {
         project.technologies.some((tech) => jd.includes(tech.toLowerCase()))
     );
 
-    const roleSignals = includesAny(jd, ['frontend', 'front-end', 'react', 'mobile', 'full stack', 'full-stack', 'javascript', 'web developer', 'software developer']);
+    const roleSignals = includesAny(jd, [
+        'frontend',
+        'front-end',
+        'react',
+        'mobile',
+        'full stack',
+        'full-stack',
+        'javascript',
+        'web developer',
+        'software engineer',
+        'software developer',
+    ]);
 
     const totalDetected = matchedSkills.length + learningMatches.length + missingKeywords.length;
     let matchScore = 50;
@@ -405,15 +415,17 @@ export function analyzeJobDescription(rawJd) {
     matchScore = Math.min(98, Math.max(35, matchScore));
 
     const experienceMatch = includesAny(jd, ['1 year', '2 year', '1-2', '2+', 'junior', 'mid'])
-        ? '2 years of experience matches this role level well.'
-        : 'Jalal brings 2 years of production experience across web & mobile apps.';
+        ? '2+ years of production experience matches this role level well.'
+        : 'Jalal brings 2+ years of production experience across web & mobile apps.';
 
     return {
         matchScore,
         matchedSkills,
         learningMatches,
         missingKeywords,
-        relevantProjects: (relevantProjects.length > 0 ? relevantProjects : portfolioProjects.slice(0, 2)).map((p) => p.title),
+        relevantProjects: (relevantProjects.length > 0 ? relevantProjects : portfolioProjects.slice(0, 3)).map(
+            (p) => p.title
+        ),
         experienceMatch,
     };
 }
