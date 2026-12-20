@@ -15,14 +15,14 @@ function Footer() {
     };
 
     return (
-        <footer className='w-full border-t border-[#0ef]/20 bg-black/80 backdrop-blur-sm text-gray-300 relative z-10'>
+        <footer className='w-full border-t border-accent/20 bg-black/80 backdrop-blur-sm text-gray-300 relative z-10'>
             <div className='max-w-[1200px] mx-auto px-4 sm:px-8 py-8 sm:py-10'>
                 <div className='flex flex-col md:flex-row items-center justify-between gap-6'>
                     {/* Brand */}
                     <div className='text-center md:text-left'>
                         <div className='flex items-center justify-center md:justify-start gap-2.5 mb-1.5'>
-                            <div className='w-8 h-8 bg-[#0ef] rounded-lg flex items-center justify-center'>
-                                <span className='text-black font-bold text-sm'>JH</span>
+                            <div className='w-8 h-8 bg-accent rounded-lg flex items-center justify-center'>
+                                <span className='text-accentContrast font-bold text-sm'>JH</span>
                             </div>
                             <span className='text-lg font-bold text-white'>Jalal Hussain</span>
                         </div>
@@ -38,7 +38,7 @@ function Footer() {
                                 key={link.id}
                                 type="button"
                                 onClick={() => scrollTo(link.id)}
-                                className='text-gray-300 hover:text-[#0ef] transition-colors'
+                                className='text-gray-300 hover:text-accent transition-colors'
                             >
                                 {link.label}
                             </button>
@@ -52,7 +52,7 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="GitHub"
-                            className='w-9 h-9 rounded-lg border border-[#0ef]/30 flex items-center justify-center text-gray-300 hover:text-[#0ef] hover:border-[#0ef] transition-colors'
+                            className='w-9 h-9 rounded-lg border border-accent/30 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent transition-colors'
                         >
                             <FaGithub />
                         </a>
@@ -61,14 +61,14 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="LinkedIn"
-                            className='w-9 h-9 rounded-lg border border-[#0ef]/30 flex items-center justify-center text-gray-300 hover:text-[#0ef] hover:border-[#0ef] transition-colors'
+                            className='w-9 h-9 rounded-lg border border-accent/30 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent transition-colors'
                         >
                             <FaLinkedin />
                         </a>
                         <a
                             href="mailto:hussainjalalcs@gmail.com"
                             aria-label="Email"
-                            className='w-9 h-9 rounded-lg border border-[#0ef]/30 flex items-center justify-center text-gray-300 hover:text-[#0ef] hover:border-[#0ef] transition-colors'
+                            className='w-9 h-9 rounded-lg border border-accent/30 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent transition-colors'
                         >
                             <FaEnvelope />
                         </a>
@@ -77,7 +77,7 @@ function Footer() {
                             onClick={() => scrollTo('home')}
                             aria-label="Back to top"
                             title="Back to top"
-                            className='w-9 h-9 rounded-lg bg-[#0ef]/15 border border-[#0ef]/40 flex items-center justify-center text-[#0ef] hover:bg-[#0ef] hover:text-black transition-colors'
+                            className='w-9 h-9 rounded-lg bg-accent/15 border border-accent/40 flex items-center justify-center text-accent hover:bg-accent hover:text-accentContrast transition-colors'
                         >
                             <FaArrowUp />
                         </button>

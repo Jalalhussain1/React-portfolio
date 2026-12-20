@@ -56,7 +56,7 @@ function renderFormattedText(text) {
                 {parts.map((part, partIdx) => {
                     if (part.startsWith('**') && part.endsWith('**')) {
                         return (
-                            <strong key={partIdx} className="text-[#0ef] font-semibold">
+                            <strong key={partIdx} className="text-accent font-semibold">
                                 {part.slice(2, -2)}
                             </strong>
                         );
@@ -318,16 +318,16 @@ function AiAssistant() {
     return (
         <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9990]">
             {isOpen && (
-                <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[78vh] bg-[#050b14]/95 backdrop-blur-xl rounded-2xl border border-[#0ef]/40 shadow-[0_0_30px_rgba(0,238,255,0.25)] flex flex-col overflow-hidden animate-fade-in-up">
+                <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[78vh] bg-[#050b14]/95 backdrop-blur-xl rounded-2xl border border-accent/40 shadow-[0_0_30px_rgb(var(--accent)/0.25)] flex flex-col overflow-hidden animate-fade-in-up">
                     {/* Header */}
-                    <div className="px-4 py-3 bg-black/60 border-b border-[#0ef]/25 flex items-center justify-between">
+                    <div className="px-4 py-3 bg-black/60 border-b border-accent/25 flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
-                            <div className="w-9 h-9 rounded-lg bg-[#0ef]/15 border border-[#0ef]/50 flex items-center justify-center shadow-[0_0_12px_rgba(0,238,255,0.3)]">
-                                <FaRobot className="text-[#0ef] text-lg" />
+                            <div className="w-9 h-9 rounded-lg bg-accent/15 border border-accent/50 flex items-center justify-center shadow-[0_0_12px_rgb(var(--accent)/0.3)]">
+                                <FaRobot className="text-accent text-lg" />
                             </div>
                             <div>
                                 <h3 className="text-white font-bold text-sm leading-tight">
-                                    Jalal <span className="text-[#0ef]">AI Assistant</span>
+                                    Jalal <span className="text-accent">AI Assistant</span>
                                 </h3>
                                 <div className="flex items-center gap-1.5 text-[11px] text-gray-300">
                                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -348,8 +348,8 @@ function AiAssistant() {
                                     aria-label={autoSpeak ? 'Mute auto voice reply' : 'Enable auto voice reply'}
                                     className={`p-2 rounded-lg transition-colors ${
                                         autoSpeak
-                                            ? 'text-[#0ef] bg-[#0ef]/15'
-                                            : 'text-gray-400 hover:text-[#0ef] hover:bg-[#0ef]/10'
+                                            ? 'text-accent bg-accent/15'
+                                            : 'text-gray-400 hover:text-accent hover:bg-accent/10'
                                     }`}
                                 >
                                     {autoSpeak ? (
@@ -365,7 +365,7 @@ function AiAssistant() {
                                     onClick={handleResetChat}
                                     title="Reset conversation"
                                     aria-label="Reset conversation"
-                                    className="p-2 text-gray-400 hover:text-[#0ef] rounded-lg hover:bg-[#0ef]/10 transition-colors"
+                                    className="p-2 text-gray-400 hover:text-accent rounded-lg hover:bg-accent/10 transition-colors"
                                 >
                                     <FaRedoAlt className="text-xs" />
                                 </button>
@@ -375,7 +375,7 @@ function AiAssistant() {
                                 onClick={handleCloseWidget}
                                 title="Close assistant"
                                 aria-label="Close assistant"
-                                className="p-2 text-gray-400 hover:text-[#0ef] rounded-lg hover:bg-[#0ef]/10 transition-colors"
+                                className="p-2 text-gray-400 hover:text-accent rounded-lg hover:bg-accent/10 transition-colors"
                             >
                                 <FaTimes className="text-sm" />
                             </button>
@@ -383,13 +383,13 @@ function AiAssistant() {
                     </div>
 
                     {/* Mode Tabs */}
-                    <div className="grid grid-cols-2 p-1.5 bg-black/50 border-b border-[#0ef]/20 gap-1.5">
+                    <div className="grid grid-cols-2 p-1.5 bg-black/50 border-b border-accent/20 gap-1.5">
                         <button
                             type="button"
                             onClick={() => handleTabChange('chat')}
                             className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                 activeTab === 'chat'
-                                    ? 'bg-[#0ef] text-black shadow-[0_0_12px_rgba(0,238,255,0.4)]'
+                                    ? 'bg-accent text-accentContrast shadow-[0_0_12px_rgb(var(--accent)/0.4)]'
                                     : 'text-gray-300 hover:text-white hover:bg-white/5'
                             }`}
                         >
@@ -401,7 +401,7 @@ function AiAssistant() {
                             onClick={() => handleTabChange('match')}
                             className={`flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                                 activeTab === 'match'
-                                    ? 'bg-[#0ef] text-black shadow-[0_0_12px_rgba(0,238,255,0.4)]'
+                                    ? 'bg-accent text-accentContrast shadow-[0_0_12px_rgb(var(--accent)/0.4)]'
                                     : 'text-gray-300 hover:text-white hover:bg-white/5'
                             }`}
                         >
@@ -424,8 +424,8 @@ function AiAssistant() {
                                         <div
                                             className={`max-w-[86%] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
                                                 msg.sender === 'user'
-                                                    ? 'bg-[#0ef] text-black font-medium rounded-br-sm'
-                                                    : 'bg-white/5 text-gray-100 border border-[#0ef]/25 rounded-bl-sm'
+                                                    ? 'bg-accent text-accentContrast font-medium rounded-br-sm'
+                                                    : 'bg-white/5 text-gray-100 border border-accent/25 rounded-bl-sm'
                                             }`}
                                         >
                                             {renderFormattedText(msg.text)}
@@ -434,7 +434,7 @@ function AiAssistant() {
                                                     <button
                                                         type="button"
                                                         onClick={() => toggleMessageSpeech(msg)}
-                                                        className="inline-flex items-center gap-1 text-[10px] text-[#0ef] hover:text-white transition-colors"
+                                                        className="inline-flex items-center gap-1 text-[10px] text-accent hover:text-white transition-colors"
                                                         title={
                                                             speakingMsgId === msg.id
                                                                 ? 'Stop speaking'
@@ -465,7 +465,7 @@ function AiAssistant() {
                                                             key={idx}
                                                             href={action.href}
                                                             download={portfolioProfile.resumeFileName}
-                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0ef]/15 text-[#0ef] border border-[#0ef]/40 hover:bg-[#0ef] hover:text-black transition-colors"
+                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-accent border border-accent/40 hover:bg-accent hover:text-accentContrast transition-colors"
                                                         >
                                                             <FaDownload className="text-[10px]" />
                                                             <span>{action.label}</span>
@@ -475,7 +475,7 @@ function AiAssistant() {
                                                             key={idx}
                                                             type="button"
                                                             onClick={() => handleAction(action)}
-                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0ef]/15 text-[#0ef] border border-[#0ef]/40 hover:bg-[#0ef] hover:text-black transition-colors"
+                                                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-accent border border-accent/40 hover:bg-accent hover:text-accentContrast transition-colors"
                                                         >
                                                             <span>{action.label}</span>
                                                             <FaArrowRight className="text-[10px]" />
@@ -489,14 +489,14 @@ function AiAssistant() {
 
                                 {isTyping && (
                                     <div className="flex items-start">
-                                        <div className="bg-white/5 border border-[#0ef]/25 rounded-xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5">
-                                            <span className="w-1.5 h-1.5 bg-[#0ef] rounded-full animate-bounce"></span>
+                                        <div className="bg-white/5 border border-accent/25 rounded-xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-1.5">
+                                            <span className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce"></span>
                                             <span
-                                                className="w-1.5 h-1.5 bg-[#0ef] rounded-full animate-bounce"
+                                                className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce"
                                                 style={{ animationDelay: '0.15s' }}
                                             ></span>
                                             <span
-                                                className="w-1.5 h-1.5 bg-[#0ef] rounded-full animate-bounce"
+                                                className="w-1.5 h-1.5 bg-accent rounded-full animate-bounce"
                                                 style={{ animationDelay: '0.3s' }}
                                             ></span>
                                         </div>
@@ -507,13 +507,13 @@ function AiAssistant() {
                             </div>
 
                             {/* Quick Prompts */}
-                            <div className="px-3 py-2 border-t border-[#0ef]/15 bg-black/40 flex gap-1.5 overflow-x-auto">
+                            <div className="px-3 py-2 border-t border-accent/15 bg-black/40 flex gap-1.5 overflow-x-auto">
                                 {quickPrompts.map((item) => (
                                     <button
                                         key={item.label}
                                         type="button"
                                         onClick={() => sendMessage(item.query)}
-                                        className="flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#0ef] border border-[#0ef]/30 bg-[#0ef]/5 hover:bg-[#0ef]/20 hover:border-[#0ef] transition-colors"
+                                        className="flex-shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium text-accent border border-accent/30 bg-accent/5 hover:bg-accent/20 hover:border-accent transition-colors"
                                     >
                                         {item.label}
                                     </button>
@@ -522,9 +522,9 @@ function AiAssistant() {
 
                             {/* Voice Status / Error */}
                             {(isListening || voiceError) && (
-                                <div className="px-3 py-1.5 bg-black/70 border-t border-[#0ef]/20 flex items-center justify-between text-[11px]">
+                                <div className="px-3 py-1.5 bg-black/70 border-t border-accent/20 flex items-center justify-between text-[11px]">
                                     {isListening ? (
-                                        <span className="text-[#0ef] flex items-center gap-1.5">
+                                        <span className="text-accent flex items-center gap-1.5">
                                             <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                                             Listening... speak your question
                                         </span>
@@ -537,7 +537,7 @@ function AiAssistant() {
                             {/* Input Bar */}
                             <form
                                 onSubmit={handleChatSubmit}
-                                className="p-3 bg-black/60 border-t border-[#0ef]/25 flex items-center gap-2"
+                                className="p-3 bg-black/60 border-t border-accent/25 flex items-center gap-2"
                             >
                                 <input
                                     type="text"
@@ -548,7 +548,7 @@ function AiAssistant() {
                                             ? 'Listening...'
                                             : 'Ask or tap mic to speak...'
                                     }
-                                    className="flex-1 min-w-0 bg-white/5 border border-[#0ef]/30 focus:border-[#0ef] rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none"
+                                    className="flex-1 min-w-0 bg-white/5 border border-accent/30 focus:border-accent rounded-lg px-3 py-2 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none"
                                 />
                                 <button
                                     type="button"
@@ -565,7 +565,7 @@ function AiAssistant() {
                                     className={`p-2.5 rounded-lg border transition-all ${
                                         isListening
                                             ? 'bg-red-500/20 text-red-400 border-red-400 animate-pulse shadow-[0_0_12px_rgba(248,113,113,0.4)]'
-                                            : 'bg-white/5 text-[#0ef] border-[#0ef]/30 hover:border-[#0ef] hover:bg-[#0ef]/10'
+                                            : 'bg-white/5 text-accent border-accent/30 hover:border-accent hover:bg-accent/10'
                                     } disabled:opacity-40 disabled:cursor-not-allowed`}
                                 >
                                     {isListening ? (
@@ -578,7 +578,7 @@ function AiAssistant() {
                                     type="submit"
                                     disabled={!inputValue.trim() || isTyping}
                                     aria-label="Send message"
-                                    className="p-2.5 rounded-lg bg-[#0ef] text-black hover:bg-[#0ef]/85 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_12px_rgba(0,238,255,0.35)]"
+                                    className="p-2.5 rounded-lg bg-accent text-accentContrast hover:bg-accent/85 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_12px_rgb(var(--accent)/0.35)]"
                                 >
                                     <FaPaperPlane className="text-xs sm:text-sm" />
                                 </button>
@@ -598,7 +598,7 @@ function AiAssistant() {
                                             setJdText(SAMPLE_JD);
                                             setJdError('');
                                         }}
-                                        className="text-[11px] text-[#0ef] hover:underline"
+                                        className="text-[11px] text-accent hover:underline"
                                     >
                                         Use Sample JD
                                     </button>
@@ -608,29 +608,29 @@ function AiAssistant() {
                                     value={jdText}
                                     onChange={(e) => setJdText(e.target.value)}
                                     placeholder="Paste role requirements (e.g. React, TypeScript, React Native, REST APIs)..."
-                                    className="w-full bg-white/5 border border-[#0ef]/30 focus:border-[#0ef] rounded-lg p-2.5 text-xs text-white placeholder-gray-400 focus:outline-none resize-none"
+                                    className="w-full bg-white/5 border border-accent/30 focus:border-accent rounded-lg p-2.5 text-xs text-white placeholder-gray-400 focus:outline-none resize-none"
                                 />
                                 {jdError && <p className="text-xs text-red-400">{jdError}</p>}
                                 <button
                                     type="submit"
-                                    className="w-full py-2 rounded-lg bg-[#0ef] text-black text-xs font-bold hover:bg-[#0ef]/85 transition-colors shadow-[0_0_12px_rgba(0,238,255,0.35)]"
+                                    className="w-full py-2 rounded-lg bg-accent text-accentContrast text-xs font-bold hover:bg-accent/85 transition-colors shadow-[0_0_12px_rgb(var(--accent)/0.35)]"
                                 >
                                     Analyze Compatibility
                                 </button>
                             </form>
 
                             {jdResult && (
-                                <div className="bg-white/5 border border-[#0ef]/30 rounded-xl p-3 space-y-3">
+                                <div className="bg-white/5 border border-accent/30 rounded-xl p-3 space-y-3">
                                     <div>
                                         <div className="flex items-center justify-between text-xs font-semibold mb-1.5">
                                             <span className="text-white">Role Match Score</span>
-                                            <span className="text-[#0ef] text-sm font-bold">
+                                            <span className="text-accent text-sm font-bold">
                                                 {jdResult.matchScore}%
                                             </span>
                                         </div>
                                         <div className="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
                                             <div
-                                                className="h-full bg-[#0ef] rounded-full transition-all duration-500"
+                                                className="h-full bg-accent rounded-full transition-all duration-500"
                                                 style={{ width: `${jdResult.matchScore}%` }}
                                             ></div>
                                         </div>
@@ -641,16 +641,16 @@ function AiAssistant() {
 
                                     {jdResult.matchedSkills.length > 0 && (
                                         <div>
-                                            <h4 className="text-[11px] font-semibold text-[#0ef] mb-1.5">
+                                            <h4 className="text-[11px] font-semibold text-accent mb-1.5">
                                                 Matched Skills
                                             </h4>
                                             <div className="flex flex-wrap gap-1.5">
                                                 {jdResult.matchedSkills.map((skill) => (
                                                     <span
                                                         key={skill}
-                                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-[#0ef]/15 text-white border border-[#0ef]/40"
+                                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] bg-accent/15 text-white border border-accent/40"
                                                     >
-                                                        <FaCheckCircle className="text-[#0ef] text-[9px]" />
+                                                        <FaCheckCircle className="text-accent text-[9px]" />
                                                         {skill}
                                                     </span>
                                                 ))}
@@ -681,7 +681,7 @@ function AiAssistant() {
                                     )}
 
                                     <div>
-                                        <h4 className="text-[11px] font-semibold text-[#0ef] mb-1">
+                                        <h4 className="text-[11px] font-semibold text-accent mb-1">
                                             Relevant Projects
                                         </h4>
                                         <ul className="text-[11px] text-gray-200 space-y-0.5 list-disc list-inside">
@@ -694,7 +694,7 @@ function AiAssistant() {
                                     <button
                                         type="button"
                                         onClick={() => handleAction({ type: 'scroll', target: 'contact' })}
-                                        className="w-full py-1.5 rounded-lg border border-[#0ef]/50 text-[#0ef] text-xs font-semibold hover:bg-[#0ef]/10 transition-colors"
+                                        className="w-full py-1.5 rounded-lg border border-accent/50 text-accent text-xs font-semibold hover:bg-accent/10 transition-colors"
                                     >
                                         Contact Jalal for This Role
                                     </button>
@@ -711,15 +711,15 @@ function AiAssistant() {
                     type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
                     aria-label={isOpen ? 'Close AI Assistant' : 'Open AI Assistant'}
-                    className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-black/90 text-white border-2 border-[#0ef] shadow-[0_0_20px_rgba(0,238,255,0.45)] hover:shadow-[0_0_30px_rgba(0,238,255,0.75)] hover:scale-105 transition-all duration-300"
+                    className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-black/90 text-white border-2 border-accent shadow-[0_0_20px_rgb(var(--accent)/0.45)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.75)] hover:scale-105 transition-all duration-300"
                 >
                     {isOpen ? (
-                        <FaTimes className="text-[#0ef] text-lg" />
+                        <FaTimes className="text-accent text-lg" />
                     ) : (
                         <>
-                            <FaRobot className="text-[#0ef] text-xl group-hover:rotate-12 transition-transform duration-300" />
+                            <FaRobot className="text-accent text-xl group-hover:rotate-12 transition-transform duration-300" />
                             <span className="text-xs sm:text-sm font-semibold text-white">
-                                Ask <span className="text-[#0ef]">AI</span>
+                                Ask <span className="text-accent">AI</span>
                             </span>
                         </>
                     )}

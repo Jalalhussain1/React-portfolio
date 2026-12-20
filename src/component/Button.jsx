@@ -2,11 +2,11 @@ import React from 'react';
 
 const variants = {
     primary:
-        'bg-[#0ef] text-black hover:bg-[#0ef]/80 shadow-[0_0_15px_rgba(0,238,255,0.4)] border border-transparent',
+        'bg-accent text-accentContrast hover:bg-accent/80 shadow-[0_0_15px_rgb(var(--accent)/0.4)] border border-transparent',
     outline:
-        'border-2 border-[#0ef]/50 text-[#0ef] hover:bg-[#0ef]/10 hover:border-[#0ef] shadow-[0_0_10px_rgba(0,238,255,0.2)]',
+        'border-2 border-accent/50 text-accent hover:bg-accent/10 hover:border-accent shadow-[0_0_10px_rgb(var(--accent)/0.2)]',
     dark:
-        'bg-gray-800 text-white hover:bg-gray-700 border border-[#0ef]/30 hover:border-[#0ef] shadow-[0_0_10px_rgba(0,238,255,0.2)]',
+        'bg-gray-800 text-white hover:bg-gray-700 border border-accent/30 hover:border-accent shadow-[0_0_10px_rgb(var(--accent)/0.2)]',
 };
 
 const sizes = {

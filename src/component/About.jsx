@@ -38,9 +38,9 @@ function About() {
                 {/* Heading Section */}
                 <div className='text-center mb-12 sm:mb-16 animate-fade-in-up'>
                     <h2 className='text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-4'>
-                        About <span className='text-[#0ef]'>Me</span>
+                        About <span className='text-accent'>Me</span>
                     </h2>
-                    <div className='w-20 sm:w-24 h-1 bg-[#0ef] mx-auto rounded-full'></div>
+                    <div className='w-20 sm:w-24 h-1 bg-accent mx-auto rounded-full'></div>
                     <p className='text-base sm:text-xl text-gray-200 mt-4 sm:mt-6 max-w-2xl mx-auto px-4'>
                         BS Computer Science graduate crafting responsive web and mobile products with clean architecture
                     </p>
@@ -64,36 +64,36 @@ function About() {
 
                         {/* Key Highlights */}
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6'>
-                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-accent/30 hover:border-accent transition-all duration-300 shadow-[0_0_20px_rgb(var(--accent)/0.2)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.4)]'>
                                 <div className='flex items-center space-x-3 mb-2'>
-                                    <FaGraduationCap className='text-[#0ef] text-xl sm:text-2xl' />
+                                    <FaGraduationCap className='text-accent text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Education</h4>
                                 </div>
                                 <p className='text-gray-200 text-sm sm:text-base font-medium'>BS Computer Science</p>
                                 <p className='text-gray-400 text-xs sm:text-sm mt-1'>University of Agriculture, Peshawar (2020–2024)</p>
                             </div>
 
-                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-accent/30 hover:border-accent transition-all duration-300 shadow-[0_0_20px_rgb(var(--accent)/0.2)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.4)]'>
                                 <div className='flex items-center space-x-3 mb-2'>
-                                    <FaCode className='text-[#0ef] text-xl sm:text-2xl' />
+                                    <FaCode className='text-accent text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Experience</h4>
                                 </div>
                                 <p className='text-gray-200 text-sm sm:text-base font-medium'>2+ Years Production</p>
                                 <p className='text-gray-400 text-xs sm:text-sm mt-1'>TGS &amp; Kalam 4 Solutions</p>
                             </div>
 
-                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-accent/30 hover:border-accent transition-all duration-300 shadow-[0_0_20px_rgb(var(--accent)/0.2)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.4)]'>
                                 <div className='flex items-center space-x-3 mb-2'>
-                                    <FaUsers className='text-[#0ef] text-xl sm:text-2xl' />
+                                    <FaUsers className='text-accent text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Collaboration</h4>
                                 </div>
                                 <p className='text-gray-200 text-sm sm:text-base font-medium'>Agile &amp; Cross-Team</p>
                                 <p className='text-gray-400 text-xs sm:text-sm mt-1'>Code Reviews, UI/UX &amp; API Sync</p>
                             </div>
 
-                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-[#0ef]/30 hover:border-[#0ef] transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.4)]'>
+                            <div className='bg-black/40 rounded-lg p-4 sm:p-6 hover-lift border border-accent/30 hover:border-accent transition-all duration-300 shadow-[0_0_20px_rgb(var(--accent)/0.2)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.4)]'>
                                 <div className='flex items-center space-x-3 mb-2'>
-                                    <FaLightbulb className='text-[#0ef] text-xl sm:text-2xl' />
+                                    <FaLightbulb className='text-accent text-xl sm:text-2xl' />
                                     <h4 className='text-lg sm:text-xl font-semibold text-white'>Focus</h4>
                                 </div>
                                 <p className='text-gray-200 text-sm sm:text-base font-medium'>Clean &amp; Scalable Code</p>
@@ -112,19 +112,19 @@ function About() {
                             {COMPETENCY_GROUPS.map((group) => (
                                 <div
                                     key={group.title}
-                                    className='bg-black/40 rounded-xl p-5 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.2)] space-y-3'
+                                    className='bg-black/40 rounded-xl p-5 border border-accent/30 shadow-[0_0_20px_rgb(var(--accent)/0.2)] space-y-3'
                                 >
-                                    <h4 className='text-lg sm:text-xl font-semibold text-[#0ef]'>
+                                    <h4 className='text-lg sm:text-xl font-semibold text-accent'>
                                         {group.title}
                                     </h4>
                                     <div className='grid grid-cols-1 sm:grid-cols-2 gap-2.5'>
                                         {group.items.map((item) => (
                                             <div
                                                 key={item.name}
-                                                className='flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 border border-[#0ef]/20'
+                                                className='flex items-center justify-between px-3 py-2 rounded-lg bg-white/5 border border-accent/20'
                                             >
                                                 <span className='text-white text-sm font-medium'>{item.name}</span>
-                                                <span className='text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#0ef]/15 text-[#0ef] border border-[#0ef]/30'>
+                                                <span className='text-[11px] font-semibold px-2 py-0.5 rounded-full bg-accent/15 text-accent border border-accent/30'>
                                                     {item.tag}
                                                 </span>
                                             </div>
@@ -135,7 +135,7 @@ function About() {
                         </div>
 
                         {/* Personal Qualities */}
-                        <div className='bg-black/40 rounded-xl p-5 sm:p-6 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.2)]'>
+                        <div className='bg-black/40 rounded-xl p-5 sm:p-6 border border-accent/30 shadow-[0_0_20px_rgb(var(--accent)/0.2)]'>
                             <h4 className='text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-4'>What Drives Me</h4>
                             <div className='space-y-2.5 sm:space-y-3'>
                                 {[
@@ -145,7 +145,7 @@ function About() {
                                     'Continuous learning across modern web & cloud tooling',
                                 ].map((quality) => (
                                     <div key={quality} className='flex items-center space-x-3'>
-                                        <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
+                                        <div className='w-2 h-2 bg-accent rounded-full flex-shrink-0'></div>
                                         <span className='text-gray-200 text-sm sm:text-base'>{quality}</span>
                                     </div>
                                 ))}

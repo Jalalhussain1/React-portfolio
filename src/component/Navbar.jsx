@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FaDownload, FaHandPointUp } from 'react-icons/fa';
 import Button from './Button';
+import ThemeSelector from './ThemeSelector';
 
 const RESUME_FILE = '/Jalal_Hussain_Resume.pdf';
 const RESUME_NAME = 'Jalal_Hussain_Resume.pdf';
@@ -53,24 +54,25 @@ function Navbar() {
         <nav
             className={`fixed w-full h-[80px] flex justify-between items-center px-4 sm:px-8 z-[9999] transition-all backdrop-blur-md duration-300 ${
                 scrolled
-                    ? 'bg-black/75 shadow-2xl border-b border-[#0ef]/20'
+                    ? 'bg-black/75 shadow-2xl border-b border-accent/20'
                     : 'bg-transparent'
             }`}
         >
-            {/* Logo */}
-            <div className='flex items-center'>
+            {/* Logo & Color Theme Picker */}
+            <div className='flex items-center gap-2.5 sm:gap-4'>
                 <button
                     type="button"
                     onClick={() => scrollToSection('home')}
                     className='flex items-center space-x-2.5 group cursor-pointer'
                 >
-                    <div className='w-10 h-10 bg-[#0ef] rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(0,238,255,0.4)]'>
-                        <span className='text-black font-bold text-lg'>JH</span>
+                    <div className='w-10 h-10 bg-accent rounded-lg flex items-center justify-center shadow-[0_0_15px_rgb(var(--accent)/0.4)]'>
+                        <span className='text-accentContrast font-bold text-lg'>JH</span>
                     </div>
-                    <span className='font-bold text-xl sm:text-2xl text-white group-hover:text-[#0ef] transition-colors duration-300'>
+                    <span className='font-bold text-lg sm:text-2xl text-white group-hover:text-accent transition-colors duration-300 whitespace-nowrap'>
                         Jalal Hussain
                     </span>
                 </button>
+                <ThemeSelector />
             </div>
 
             {/* Desktop Menu */}
@@ -83,12 +85,12 @@ function Navbar() {
                                 type="button"
                                 onClick={() => scrollToSection(item.id)}
                                 className={`transition-colors duration-300 font-medium ${
-                                    isActive ? 'text-[#0ef]' : 'text-gray-300 hover:text-[#0ef]'
+                                    isActive ? 'text-accent' : 'text-gray-300 hover:text-accent'
                                 }`}
                             >
                                 {item.label}
                                 <span
-                                    className={`absolute -bottom-1 left-0 h-0.5 bg-[#0ef] transition-all duration-300 ${
+                                    className={`absolute -bottom-1 left-0 h-0.5 bg-accent transition-all duration-300 ${
                                         isActive ? 'w-full' : 'w-0 group-hover:w-full'
                                     }`}
                                 ></span>
@@ -107,8 +109,8 @@ function Navbar() {
                         Resume
                     </Button>
                     <div className='pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 flex flex-col items-center'>
-                        <FaHandPointUp className='text-[#0ef] text-xl animate-finger-point drop-shadow-[0_0_8px_rgba(0,238,255,0.8)]' />
-                        <span className='text-[10px] text-[#0ef] font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
+                        <FaHandPointUp className='text-accent text-xl animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.8)]' />
+                        <span className='text-[10px] text-accent font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
                             Download
                         </span>
                     </div>
@@ -142,7 +144,7 @@ function Navbar() {
                             type="button"
                             onClick={() => scrollToSection(item.id)}
                             className={`text-3xl transition-colors duration-300 font-medium ${
-                                activeSection === item.id ? 'text-[#0ef]' : 'text-gray-300 hover:text-[#0ef]'
+                                activeSection === item.id ? 'text-accent' : 'text-gray-300 hover:text-accent'
                             }`}
                         >
                             {item.label}
@@ -157,7 +159,7 @@ function Navbar() {
                             <FaDownload />
                             Download Resume
                         </Button>
-                        <FaHandPointUp className='text-[#0ef] text-3xl mt-3 animate-finger-point drop-shadow-[0_0_8px_rgba(0,238,255,0.8)]' />
+                        <FaHandPointUp className='text-accent text-3xl mt-3 animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.8)]' />
                     </div>
                 </div>
             </div>

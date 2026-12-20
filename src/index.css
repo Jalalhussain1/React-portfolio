@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --accent: 0 238 255;
+  --accent-hex: #00eeff;
+  --accent-contrast: #000000;
+}
+
 /* Body background */
 body {
   background-color: #000000 !important;
@@ -113,7 +119,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #0ef);
+  background: var(--accent-hex, #0ef);
   border-radius: 4px;
 }
 

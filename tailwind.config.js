@@ -7,7 +7,12 @@ export default {
     "./src/data/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        accent: 'rgb(var(--accent) / <alpha-value>)',
+        accentContrast: 'var(--accent-contrast)',
+      },
+    },
   },
   plugins: [],
 }

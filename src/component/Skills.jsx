@@ -12,7 +12,7 @@ function Skills() {
     const skillCategories = [
         {
             title: 'Frontend & Mobile Development',
-            icon: <FaCode className='text-2xl sm:text-3xl text-[#0ef]' />,
+            icon: <FaCode className='text-2xl sm:text-3xl text-accent' />,
             skills: [
                 { name: 'React', icon: ReactIcon, tier: 'Core Stack' },
                 { name: 'React Native', icon: ReactIcon, tier: 'Production' },
@@ -24,7 +24,7 @@ function Skills() {
         },
         {
             title: 'Backend & Databases',
-            icon: <FaDatabase className='text-2xl sm:text-3xl text-[#0ef]' />,
+            icon: <FaDatabase className='text-2xl sm:text-3xl text-accent' />,
             skills: [
                 { name: 'Node.js', icon: Node, tier: 'Production' },
                 { name: 'PostgreSQL', icon: Postgres, tier: 'Production' },
@@ -32,7 +32,7 @@ function Skills() {
         },
         {
             title: 'Tools & Version Control',
-            icon: <FaTools className='text-2xl sm:text-3xl text-[#0ef]' />,
+            icon: <FaTools className='text-2xl sm:text-3xl text-accent' />,
             skills: [
                 { name: 'Git & GitHub', icon: GitHub, tier: 'Daily Use' },
             ],
@@ -52,9 +52,9 @@ function Skills() {
                 {/* Heading */}
                 <div className='text-center mb-12 sm:mb-16 animate-fade-in-up'>
                     <h2 className='text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-4'>
-                        Technical <span className='text-[#0ef]'>Skills</span>
+                        Technical <span className='text-accent'>Skills</span>
                     </h2>
-                    <div className='w-20 sm:w-24 h-1 bg-[#0ef] mx-auto rounded-full mb-4 sm:mb-6'></div>
+                    <div className='w-20 sm:w-24 h-1 bg-accent mx-auto rounded-full mb-4 sm:mb-6'></div>
                     <p className='text-base sm:text-xl text-gray-200 max-w-2xl mx-auto px-4'>
                         Production technologies and frameworks I use to design, build, and ship web &amp; mobile products
                     </p>
@@ -73,7 +73,7 @@ function Skills() {
                                 {category.skills.map((skill) => (
                                     <div
                                         key={skill.name}
-                                        className='group bg-black/40 rounded-xl p-4 sm:p-5 border border-[#0ef]/30 hover:border-[#0ef] hover-lift transition-all duration-300 shadow-[0_0_20px_rgba(0,238,255,0.2)] hover:shadow-[0_0_30px_rgba(0,238,255,0.45)] flex flex-col items-center justify-between space-y-3'
+                                        className='group bg-black/40 rounded-xl p-4 sm:p-5 border border-accent/30 hover:border-accent hover-lift transition-all duration-300 shadow-[0_0_20px_rgb(var(--accent)/0.2)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.45)] flex flex-col items-center justify-between space-y-3'
                                     >
                                         <img
                                             src={skill.icon}
@@ -82,7 +82,7 @@ function Skills() {
                                         />
                                         <div className='text-center space-y-1.5'>
                                             <h4 className='text-sm sm:text-base font-semibold text-white'>{skill.name}</h4>
-                                            <span className='inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-[#0ef]/15 text-[#0ef] border border-[#0ef]/30'>
+                                            <span className='inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-accent/15 text-accent border border-accent/30'>
                                                 {skill.tier}
                                             </span>
                                         </div>
@@ -95,7 +95,7 @@ function Skills() {
 
                 {/* Additional Skills Section */}
                 <div className='mt-12 sm:mt-16 animate-fade-in-up'>
-                    <div className='bg-black/40 rounded-xl p-6 sm:p-8 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.2)]'>
+                    <div className='bg-black/40 rounded-xl p-6 sm:p-8 border border-accent/30 shadow-[0_0_20px_rgb(var(--accent)/0.2)]'>
                         <h3 className='text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 text-center'>
                             Additional Technologies &amp; Engineering Practices
                         </h3>
@@ -116,9 +116,9 @@ function Skills() {
                             ].map((skill) => (
                                 <div
                                     key={skill}
-                                    className='flex items-center space-x-2.5 p-2.5 sm:p-3 bg-white/5 rounded-lg hover:bg-[#0ef]/10 transition-colors duration-300 border border-[#0ef]/20 hover:border-[#0ef]/50'
+                                    className='flex items-center space-x-2.5 p-2.5 sm:p-3 bg-white/5 rounded-lg hover:bg-accent/10 transition-colors duration-300 border border-accent/20 hover:border-accent/50'
                                 >
-                                    <div className='w-2 h-2 bg-[#0ef] rounded-full flex-shrink-0'></div>
+                                    <div className='w-2 h-2 bg-accent rounded-full flex-shrink-0'></div>
                                     <span className='text-gray-200 text-xs sm:text-sm font-medium'>{skill}</span>
                                 </div>
                             ))}
@@ -128,7 +128,7 @@ function Skills() {
 
                 {/* Learning Section */}
                 <div className='mt-10 sm:mt-12 text-center animate-fade-in-up'>
-                    <div className='bg-black/40 rounded-xl p-6 sm:p-8 border border-[#0ef]/30 shadow-[0_0_20px_rgba(0,238,255,0.2)]'>
+                    <div className='bg-black/40 rounded-xl p-6 sm:p-8 border border-accent/30 shadow-[0_0_20px_rgb(var(--accent)/0.2)]'>
                         <h3 className='text-xl sm:text-2xl font-bold text-white mb-3'>Currently Exploring</h3>
                         <p className='text-gray-300 mb-5 text-sm sm:text-base max-w-xl mx-auto'>
                             Continuously expanding my toolkit across cloud infrastructure, modern React meta-frameworks, and API design.
@@ -137,7 +137,7 @@ function Skills() {
                             {['Next.js', 'AWS', 'Docker', 'GraphQL'].map((tech) => (
                                 <span
                                     key={tech}
-                                    className='px-4 py-1.5 bg-transparent rounded-full text-white border border-[#0ef]/30 hover:border-[#0ef] hover:bg-[#0ef]/10 transition-colors duration-300 text-sm shadow-[0_0_10px_rgba(0,238,255,0.15)]'
+                                    className='px-4 py-1.5 bg-transparent rounded-full text-white border border-accent/30 hover:border-accent hover:bg-accent/10 transition-colors duration-300 text-sm shadow-[0_0_10px_rgb(var(--accent)/0.15)]'
                                 >
                                     {tech}
                                 </span>
