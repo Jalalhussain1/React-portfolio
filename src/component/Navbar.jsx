@@ -39,120 +39,155 @@ function Navbar() {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    useEffect(() => {
+        document.body.style.overflow = nav ? 'hidden' : '';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [nav]);
+
     const scrollToSection = (sectionId) => {
+        setNav(false);
+        setActiveSection(sectionId);
         const element = document.getElementById(sectionId);
         if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }, 60);
         }
-        setActiveSection(sectionId);
-        setNav(false);
     };
 
     const handleClick = () => setNav((prev) => !prev);
 
     return (
-        <nav
-            className={`fixed w-full h-[76px] z-[9999] transition-all duration-300 ${
-                scrolled
-                    ? 'bg-[#060913]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
-                    : 'bg-transparent'
-            }`}
-        >
-            <div className='max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex justify-between items-center'>
-                {/* Logo & Color Theme Picker */}
-                <div className='flex items-center gap-2.5 sm:gap-3.5'>
+        <>
+            <nav
+                className={`fixed top-0 left-0 right-0 w-full h-[76px] z-[9999] transition-all duration-300 ${
+                    nav
+                        ? 'bg-[#060913] border-b border-white/10'
+                        : scrolled
+                            ? 'bg-[#060913]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+                            : 'bg-transparent'
+                }`}
+            >
+                <div className='max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex justify-between items-center'>
+                    {/* Logo & Color Theme Picker */}
+                    <div className='flex items-center gap-2.5 sm:gap-3.5'>
+                        <button
+                            type="button"
+                            onClick={() => scrollToSection('home')}
+                            className='flex items-center space-x-2.5 group cursor-pointer'
+                        >
+                            <div className='w-9 h-9 bg-accent rounded-xl flex items-center justify-center shadow-[0_0_20px_rgb(var(--accent)/0.35)]'>
+                                <span className='text-accentContrast font-display font-extrabold text-sm tracking-tight'>JH</span>
+                            </div>
+                            <span className='font-display font-bold text-lg sm:text-xl text-white group-hover:text-accent transition-colors duration-200 whitespace-nowrap'>
+                                Jalal Hussain
+                            </span>
+                        </button>
+                        <ThemeSelector />
+                    </div>
+
+                    {/* Desktop Menu */}
+                    <ul className='hidden md:flex items-center space-x-1 lg:space-x-2'>
+                        {NAV_ITEMS.map((item) => {
+                            const isActive = activeSection === item.id;
+                            return (
+                                <li key={item.id}>
+                                    <button
+                                        type="button"
+                                        onClick={() => scrollToSection(item.id)}
+                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                                            isActive
+                                                ? 'text-accent bg-accent/10'
+                                                : 'text-gray-300 hover:text-white hover:bg-white/[0.04]'
+                                        }`}
+                                    >
+                                        {item.label}
+                                    </button>
+                                </li>
+                            );
+                        })}
+                        <li className='relative pl-2'>
+                            <Button
+                                href={RESUME_FILE}
+                                download={RESUME_NAME}
+                                size='nav'
+                                className='font-semibold'
+                            >
+                                <FaDownload className='text-xs' />
+                                Resume
+                            </Button>
+                            <div className='pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 flex flex-col items-center'>
+                                <FaHandPointUp className='text-accent text-lg animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.75)]' />
+                                <span className='text-[10px] text-accent font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
+                                    Download
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    {/* Mobile Menu Button */}
                     <button
                         type="button"
-                        onClick={() => scrollToSection('home')}
-                        className='flex items-center space-x-2.5 group cursor-pointer'
+                        onClick={handleClick}
+                        aria-label={nav ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={nav}
+                        className='md:hidden z-10 cursor-pointer w-10 h-10 flex items-center justify-center rounded-xl bg-white/[0.05] border border-white/10 hover:border-accent/50 transition-colors'
                     >
-                        <div className='w-9 h-9 bg-accent rounded-xl flex items-center justify-center shadow-[0_0_20px_rgb(var(--accent)/0.35)]'>
-                            <span className='text-accentContrast font-display font-extrabold text-sm tracking-tight'>JH</span>
+                        <div className='w-5 h-4 relative flex flex-col justify-between'>
+                            <span
+                                className={`block w-full h-0.5 bg-white rounded-full transition-all duration-300 origin-center ${
+                                    nav ? 'rotate-45 translate-y-[7px] bg-accent' : ''
+                                }`}
+                            ></span>
+                            <span
+                                className={`block w-full h-0.5 bg-white rounded-full transition-all duration-200 ${
+                                    nav ? 'opacity-0 scale-x-0' : ''
+                                }`}
+                            ></span>
+                            <span
+                                className={`block w-full h-0.5 bg-white rounded-full transition-all duration-300 origin-center ${
+                                    nav ? '-rotate-45 -translate-y-[7px] bg-accent' : ''
+                                }`}
+                            ></span>
                         </div>
-                        <span className='font-display font-bold text-lg sm:text-xl text-white group-hover:text-accent transition-colors duration-200 whitespace-nowrap'>
-                            Jalal Hussain
-                        </span>
                     </button>
-                    <ThemeSelector />
                 </div>
+            </nav>
 
-                {/* Desktop Menu */}
-                <ul className='hidden md:flex items-center space-x-1 lg:space-x-2'>
+            {/* Mobile Menu Overlay (rendered outside nav so backdrop-blur never clips fixed positioning) */}
+            <div
+                aria-hidden={!nav}
+                className={`md:hidden fixed inset-x-0 top-[76px] bottom-0 h-[calc(100dvh-76px)] bg-[#060913]/98 backdrop-blur-2xl z-[9998] overflow-y-auto transition-all duration-300 ${
+                    nav
+                        ? 'opacity-100 translate-y-0 pointer-events-auto'
+                        : 'opacity-0 -translate-y-4 pointer-events-none'
+                }`}
+            >
+                <div className='min-h-full flex flex-col justify-center items-center px-6 py-8 space-y-3'>
                     {NAV_ITEMS.map((item) => {
                         const isActive = activeSection === item.id;
                         return (
-                            <li key={item.id}>
-                                <button
-                                    type="button"
-                                    onClick={() => scrollToSection(item.id)}
-                                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                                        isActive
-                                            ? 'text-accent bg-accent/10'
-                                            : 'text-gray-300 hover:text-white hover:bg-white/[0.04]'
-                                    }`}
-                                >
-                                    {item.label}
-                                </button>
-                            </li>
+                            <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => scrollToSection(item.id)}
+                                className={`w-full max-w-xs py-3 rounded-xl text-xl font-display font-semibold transition-all duration-200 border ${
+                                    isActive
+                                        ? 'text-accent bg-accent/10 border-accent/40'
+                                        : 'text-gray-200 bg-white/[0.03] border-white/10 hover:text-white hover:border-accent/40'
+                                }`}
+                            >
+                                {item.label}
+                            </button>
                         );
                     })}
-                    <li className='relative pl-2'>
+                    <div className='relative flex flex-col items-center pt-4 w-full max-w-xs'>
                         <Button
                             href={RESUME_FILE}
                             download={RESUME_NAME}
-                            size='nav'
-                            className='font-semibold'
-                        >
-                            <FaDownload className='text-xs' />
-                            Resume
-                        </Button>
-                        <div className='pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 flex flex-col items-center'>
-                            <FaHandPointUp className='text-accent text-lg animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.75)]' />
-                            <span className='text-[10px] text-accent font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
-                                Download
-                            </span>
-                        </div>
-                    </li>
-                </ul>
-
-                {/* Mobile Menu Button */}
-                <button
-                    type="button"
-                    onClick={handleClick}
-                    aria-label={nav ? 'Close navigation menu' : 'Open navigation menu'}
-                    className='md:hidden z-10 cursor-pointer p-2 rounded-lg hover:bg-white/5'
-                >
-                    <div className={`w-6 h-5 flex flex-col justify-between transition-all duration-300 ${nav ? 'rotate-90' : ''}`}>
-                        <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'rotate-45 translate-y-2' : ''}`}></span>
-                        <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'opacity-0' : ''}`}></span>
-                        <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? '-rotate-45 -translate-y-2' : ''}`}></span>
-                    </div>
-                </button>
-            </div>
-
-            {/* Mobile Menu */}
-            <div
-                className={`md:hidden fixed top-[76px] left-0 w-full h-[calc(100vh-76px)] bg-[#060913]/95 backdrop-blur-xl transition-transform duration-300 z-[9998] ${
-                    nav ? 'translate-x-0' : 'translate-x-full'
-                }`}
-            >
-                <div className='flex flex-col justify-center items-center h-full space-y-6'>
-                    {NAV_ITEMS.map((item) => (
-                        <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => scrollToSection(item.id)}
-                            className={`text-2xl font-display font-semibold transition-colors duration-200 ${
-                                activeSection === item.id ? 'text-accent' : 'text-gray-300 hover:text-white'
-                            }`}
-                        >
-                            {item.label}
-                        </button>
-                    ))}
-                    <div className='relative flex flex-col items-center pt-2'>
-                        <Button
-                            href={RESUME_FILE}
-                            download={RESUME_NAME}
+                            fullWidth
                             className='font-semibold'
                         >
                             <FaDownload />
@@ -162,7 +197,7 @@ function Navbar() {
                     </div>
                 </div>
             </div>
-        </nav>
+        </>
     );
 }
 

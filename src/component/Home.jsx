@@ -123,23 +123,36 @@ function Home() {
 
                     {/* Right Content - Executive Profile Frame + Compact Code Card */}
                     <div className='lg:col-span-5 order-1 lg:order-2 flex flex-col items-center space-y-5 animate-fade-in-right'>
-                        <div className='relative group w-60 sm:w-72 md:w-80'>
-                            <div className='absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-accent/40 via-accent/15 to-transparent blur-xl opacity-60 group-hover:opacity-90 transition-opacity duration-500'></div>
-                            <div className='relative rounded-3xl overflow-hidden border border-white/15 bg-[#0b1120] p-2 shadow-2xl'>
-                                <div className='relative aspect-[4/4] rounded-2xl overflow-hidden'>
-                                    <img
-                                        src={ProfileImg}
-                                        alt='Jalal Hussain — Frontend & React Native Developer'
-                                        className='w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500'
-                                    />
-                                    <div className='absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060913]/85 to-transparent'></div>
-                                    <div className='absolute bottom-3 left-3 right-3 flex items-center justify-between'>
-                                        <span className='px-2.5 py-1 rounded-lg bg-[#060913]/80 backdrop-blur-md border border-white/10 text-[11px] font-medium text-white'>
-                                            BS Computer Science
-                                        </span>
-                                        <span className='px-2.5 py-1 rounded-lg bg-accent text-accentContrast text-[11px] font-bold'>
-                                            2+ Yrs Exp
-                                        </span>
+                        <div className='relative group w-60 sm:w-72 md:w-80 animate-float-gentle'>
+                            {/* Soft rotating outer glow */}
+                            <div className='absolute -inset-2 rounded-[28px] bg-accent/20 blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-500'></div>
+
+                            {/* Continuously rotating accent border ring */}
+                            <div className='relative p-[3px] rounded-3xl overflow-hidden shadow-2xl'>
+                                <div
+                                    className='pointer-events-none absolute -inset-[55%] animate-spin-slow'
+                                    style={{
+                                        background:
+                                            'conic-gradient(from 0deg, transparent 0%, rgb(var(--accent)) 20%, transparent 45%, rgb(var(--accent) / 0.7) 70%, transparent 100%)',
+                                    }}
+                                ></div>
+
+                                <div className='relative rounded-[21px] overflow-hidden bg-[#0b1120] p-2'>
+                                    <div className='relative aspect-[4/4] rounded-2xl overflow-hidden'>
+                                        <img
+                                            src={ProfileImg}
+                                            alt='Jalal Hussain — Frontend & React Native Developer'
+                                            className='w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500'
+                                        />
+                                        <div className='absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#060913]/85 to-transparent'></div>
+                                        <div className='absolute bottom-3 left-3 right-3 flex items-center justify-between'>
+                                            <span className='px-2.5 py-1 rounded-lg bg-[#060913]/80 backdrop-blur-md border border-white/10 text-[11px] font-medium text-white'>
+                                                BS Computer Science
+                                            </span>
+                                            <span className='px-2.5 py-1 rounded-lg bg-accent text-accentContrast text-[11px] font-bold'>
+                                                2+ Yrs Exp
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
