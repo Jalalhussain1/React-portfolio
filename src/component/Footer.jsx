@@ -15,16 +15,16 @@ function Footer() {
     };
 
     return (
-        <footer className='w-full border-t border-accent/20 bg-black/80 backdrop-blur-sm text-gray-300 relative z-10'>
-            <div className='max-w-[1200px] mx-auto px-4 sm:px-8 py-8 sm:py-10'>
+        <footer className='w-full border-t border-white/10 bg-[#060913]/90 backdrop-blur-md text-gray-400 relative z-10'>
+            <div className='max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-10'>
                 <div className='flex flex-col md:flex-row items-center justify-between gap-6'>
                     {/* Brand */}
                     <div className='text-center md:text-left'>
                         <div className='flex items-center justify-center md:justify-start gap-2.5 mb-1.5'>
                             <div className='w-8 h-8 bg-accent rounded-lg flex items-center justify-center'>
-                                <span className='text-accentContrast font-bold text-sm'>JH</span>
+                                <span className='text-accentContrast font-display font-bold text-xs'>JH</span>
                             </div>
-                            <span className='text-lg font-bold text-white'>Jalal Hussain</span>
+                            <span className='font-display text-base font-bold text-white'>Jalal Hussain</span>
                         </div>
                         <p className='text-xs sm:text-sm text-gray-400'>
                             Frontend &amp; React Native Developer • Available for Remote &amp; Full-Time Roles
@@ -38,7 +38,7 @@ function Footer() {
                                 key={link.id}
                                 type="button"
                                 onClick={() => scrollTo(link.id)}
-                                className='text-gray-300 hover:text-accent transition-colors'
+                                className='text-gray-400 hover:text-accent transition-colors'
                             >
                                 {link.label}
                             </button>
@@ -46,13 +46,13 @@ function Footer() {
                     </div>
 
                     {/* Social & Back to Top */}
-                    <div className='flex items-center gap-3'>
+                    <div className='flex items-center gap-2.5'>
                         <a
                             href="https://github.com/Jalalhussain1"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="GitHub"
-                            className='w-9 h-9 rounded-lg border border-accent/30 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent transition-colors'
+                            className='w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent/50 transition-colors'
                         >
                             <FaGithub />
                         </a>
@@ -61,14 +61,14 @@ function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="LinkedIn"
-                            className='w-9 h-9 rounded-lg border border-accent/30 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent transition-colors'
+                            className='w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent/50 transition-colors'
                         >
                             <FaLinkedin />
                         </a>
                         <a
                             href="mailto:hussainjalalcs@gmail.com"
                             aria-label="Email"
-                            className='w-9 h-9 rounded-lg border border-accent/30 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent transition-colors'
+                            className='w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-gray-300 hover:text-accent hover:border-accent/50 transition-colors'
                         >
                             <FaEnvelope />
                         </a>
@@ -77,14 +77,14 @@ function Footer() {
                             onClick={() => scrollTo('home')}
                             aria-label="Back to top"
                             title="Back to top"
-                            className='w-9 h-9 rounded-lg bg-accent/15 border border-accent/40 flex items-center justify-center text-accent hover:bg-accent hover:text-accentContrast transition-colors'
+                            className='w-9 h-9 rounded-xl bg-accent/15 border border-accent/40 flex items-center justify-center text-accent hover:bg-accent hover:text-accentContrast transition-colors'
                         >
                             <FaArrowUp />
                         </button>
                     </div>
                 </div>
 
-                <div className='mt-6 pt-6 border-t border-white/10 text-center text-xs text-gray-400'>
+                <div className='mt-6 pt-6 border-t border-white/10 text-center text-xs text-gray-500'>
                     &copy; {new Date().getFullYear()} Jalal Hussain. Built with React, Tailwind CSS &amp; Vite.
                 </div>
             </div>
@@ -93,4 +93,3 @@ function Footer() {
 }
 
 export default Footer;
-

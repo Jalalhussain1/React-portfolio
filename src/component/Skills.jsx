@@ -12,7 +12,7 @@ function Skills() {
     const skillCategories = [
         {
             title: 'Frontend & Mobile Development',
-            icon: <FaCode className='text-2xl sm:text-3xl text-accent' />,
+            icon: <FaCode className='text-xl text-accent' />,
             skills: [
                 { name: 'React', icon: ReactIcon, tier: 'Core Stack' },
                 { name: 'React Native', icon: ReactIcon, tier: 'Production' },
@@ -24,7 +24,7 @@ function Skills() {
         },
         {
             title: 'Backend & Databases',
-            icon: <FaDatabase className='text-2xl sm:text-3xl text-accent' />,
+            icon: <FaDatabase className='text-xl text-accent' />,
             skills: [
                 { name: 'Node.js', icon: Node, tier: 'Production' },
                 { name: 'PostgreSQL', icon: Postgres, tier: 'Production' },
@@ -32,7 +32,7 @@ function Skills() {
         },
         {
             title: 'Tools & Version Control',
-            icon: <FaTools className='text-2xl sm:text-3xl text-accent' />,
+            icon: <FaTools className='text-xl text-accent' />,
             skills: [
                 { name: 'Git & GitHub', icon: GitHub, tier: 'Daily Use' },
             ],
@@ -40,49 +40,46 @@ function Skills() {
     ];
 
     return (
-        <div id="skills" className='w-full min-h-screen pt-[80px] flex justify-center items-center p-4 text-gray-300 relative overflow-hidden'>
-            {/* Background Pattern */}
-            <div className='absolute inset-0 opacity-5'>
-                <div className='absolute top-20 left-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse'></div>
-                <div className='absolute bottom-20 right-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse animation-delay-2000'></div>
-            </div>
-
-            {/* Main Container */}
-            <div className='max-w-[1200px] w-full mx-auto relative z-10'>
+        <section id="skills" className='w-full py-20 sm:py-24 text-gray-300 relative'>
+            <div className='max-w-[1200px] w-full mx-auto px-4 sm:px-6 relative z-10'>
                 {/* Heading */}
                 <div className='text-center mb-12 sm:mb-16 animate-fade-in-up'>
-                    <h2 className='text-3xl sm:text-5xl md:text-6xl font-bold text-white mb-4'>
+                    <span className='inline-block text-xs font-mono uppercase tracking-widest text-accent mb-2'>
+                        Tech Stack
+                    </span>
+                    <h2 className='font-display text-3xl sm:text-5xl font-bold text-white mb-4'>
                         Technical <span className='text-accent'>Skills</span>
                     </h2>
-                    <div className='w-20 sm:w-24 h-1 bg-accent mx-auto rounded-full mb-4 sm:mb-6'></div>
-                    <p className='text-base sm:text-xl text-gray-200 max-w-2xl mx-auto px-4'>
+                    <p className='text-base sm:text-lg text-gray-400 max-w-2xl mx-auto'>
                         Production technologies and frameworks I use to design, build, and ship web &amp; mobile products
                     </p>
                 </div>
 
                 {/* Skills Categories */}
-                <div className='space-y-10 sm:space-y-12'>
+                <div className='space-y-10'>
                     {skillCategories.map((category, categoryIndex) => (
-                        <div key={category.title} className='animate-fade-in-up' style={{ animationDelay: `${categoryIndex * 0.15}s` }}>
-                            <div className='flex items-center space-x-3 sm:space-x-4 mb-6'>
-                                {category.icon}
-                                <h3 className='text-xl sm:text-3xl font-bold text-white'>{category.title}</h3>
+                        <div key={category.title} className='animate-fade-in-up' style={{ animationDelay: `${categoryIndex * 0.1}s` }}>
+                            <div className='flex items-center space-x-3 mb-5'>
+                                <div className='w-9 h-9 rounded-lg bg-accent/10 border border-accent/25 flex items-center justify-center'>
+                                    {category.icon}
+                                </div>
+                                <h3 className='font-display text-xl sm:text-2xl font-bold text-white'>{category.title}</h3>
                             </div>
 
-                            <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5'>
+                            <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4'>
                                 {category.skills.map((skill) => (
                                     <div
                                         key={skill.name}
-                                        className='group bg-black/40 rounded-xl p-4 sm:p-5 border border-accent/30 hover:border-accent hover-lift transition-all duration-300 shadow-[0_0_20px_rgb(var(--accent)/0.2)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.45)] flex flex-col items-center justify-between space-y-3'
+                                        className='group bg-white/[0.03] backdrop-blur-md rounded-2xl p-4 sm:p-5 border border-white/10 hover:border-accent/50 hover-lift hover:shadow-[0_12px_36px_-14px_rgb(var(--accent)/0.28)] flex flex-col items-center justify-between space-y-3'
                                     >
                                         <img
                                             src={skill.icon}
                                             alt={`${skill.name} icon`}
-                                            className='w-12 h-12 sm:w-14 sm:h-14 object-contain group-hover:scale-110 transition-transform duration-300'
+                                            className='w-11 h-11 sm:w-12 sm:h-12 object-contain group-hover:scale-110 transition-transform duration-300'
                                         />
                                         <div className='text-center space-y-1.5'>
-                                            <h4 className='text-sm sm:text-base font-semibold text-white'>{skill.name}</h4>
-                                            <span className='inline-block px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-accent/15 text-accent border border-accent/30'>
+                                            <h4 className='text-sm font-semibold text-white'>{skill.name}</h4>
+                                            <span className='inline-block px-2.5 py-0.5 text-[11px] font-mono rounded-full bg-accent/10 text-accent border border-accent/25'>
                                                 {skill.tier}
                                             </span>
                                         </div>
@@ -93,13 +90,13 @@ function Skills() {
                     ))}
                 </div>
 
-                {/* Additional Skills Section */}
-                <div className='mt-12 sm:mt-16 animate-fade-in-up'>
-                    <div className='bg-black/40 rounded-xl p-6 sm:p-8 border border-accent/30 shadow-[0_0_20px_rgb(var(--accent)/0.2)]'>
-                        <h3 className='text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6 text-center'>
+                {/* Additional Skills + Currently Exploring Bento */}
+                <div className='grid lg:grid-cols-12 gap-6 mt-12 animate-fade-in-up'>
+                    <div className='lg:col-span-8 bg-white/[0.03] backdrop-blur-md rounded-2xl p-6 border border-white/10'>
+                        <h3 className='font-display text-lg sm:text-xl font-bold text-white mb-4'>
                             Additional Technologies &amp; Engineering Practices
                         </h3>
-                        <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4'>
+                        <div className='grid grid-cols-2 sm:grid-cols-3 gap-2.5'>
                             {[
                                 'TypeScript',
                                 'Material UI (MUI)',
@@ -116,28 +113,29 @@ function Skills() {
                             ].map((skill) => (
                                 <div
                                     key={skill}
-                                    className='flex items-center space-x-2.5 p-2.5 sm:p-3 bg-white/5 rounded-lg hover:bg-accent/10 transition-colors duration-300 border border-accent/20 hover:border-accent/50'
+                                    className='flex items-center space-x-2.5 px-3 py-2 bg-white/[0.03] rounded-xl hover:bg-accent/10 transition-colors duration-200 border border-white/[0.06] hover:border-accent/40'
                                 >
-                                    <div className='w-2 h-2 bg-accent rounded-full flex-shrink-0'></div>
+                                    <span className='w-1.5 h-1.5 bg-accent rounded-full flex-shrink-0'></span>
                                     <span className='text-gray-200 text-xs sm:text-sm font-medium'>{skill}</span>
                                 </div>
                             ))}
                         </div>
                     </div>
-                </div>
 
-                {/* Learning Section */}
-                <div className='mt-10 sm:mt-12 text-center animate-fade-in-up'>
-                    <div className='bg-black/40 rounded-xl p-6 sm:p-8 border border-accent/30 shadow-[0_0_20px_rgb(var(--accent)/0.2)]'>
-                        <h3 className='text-xl sm:text-2xl font-bold text-white mb-3'>Currently Exploring</h3>
-                        <p className='text-gray-300 mb-5 text-sm sm:text-base max-w-xl mx-auto'>
-                            Continuously expanding my toolkit across cloud infrastructure, modern React meta-frameworks, and API design.
-                        </p>
-                        <div className='flex flex-wrap justify-center gap-3 sm:gap-4'>
+                    <div className='lg:col-span-4 bg-white/[0.03] backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col justify-between'>
+                        <div>
+                            <h3 className='font-display text-lg sm:text-xl font-bold text-white mb-2'>
+                                Currently Exploring
+                            </h3>
+                            <p className='text-gray-400 text-xs sm:text-sm leading-relaxed mb-5'>
+                                Expanding into modern React meta-frameworks, cloud deployment, and schema-driven APIs.
+                            </p>
+                        </div>
+                        <div className='flex flex-wrap gap-2'>
                             {['Next.js', 'AWS', 'Docker', 'GraphQL'].map((tech) => (
                                 <span
                                     key={tech}
-                                    className='px-4 py-1.5 bg-transparent rounded-full text-white border border-accent/30 hover:border-accent hover:bg-accent/10 transition-colors duration-300 text-sm shadow-[0_0_10px_rgb(var(--accent)/0.15)]'
+                                    className='px-3.5 py-1.5 rounded-xl bg-white/[0.04] text-gray-200 border border-white/10 hover:border-accent/50 hover:text-accent transition-colors duration-200 text-xs sm:text-sm font-mono'
                                 >
                                     {tech}
                                 </span>
@@ -146,7 +144,7 @@ function Skills() {
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     );
 }
 

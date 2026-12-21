@@ -22,7 +22,7 @@ function Navbar() {
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 50);
+            setScrolled(window.scrollY > 36);
 
             const scrollPos = window.scrollY + 140;
             for (let i = NAV_ITEMS.length - 1; i >= 0; i -= 1) {
@@ -52,114 +52,113 @@ function Navbar() {
 
     return (
         <nav
-            className={`fixed w-full h-[80px] flex justify-between items-center px-4 sm:px-8 z-[9999] transition-all backdrop-blur-md duration-300 ${
+            className={`fixed w-full h-[76px] z-[9999] transition-all duration-300 ${
                 scrolled
-                    ? 'bg-black/75 shadow-2xl border-b border-accent/20'
+                    ? 'bg-[#060913]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
                     : 'bg-transparent'
             }`}
         >
-            {/* Logo & Color Theme Picker */}
-            <div className='flex items-center gap-2.5 sm:gap-4'>
+            <div className='max-w-[1200px] mx-auto h-full px-4 sm:px-6 flex justify-between items-center'>
+                {/* Logo & Color Theme Picker */}
+                <div className='flex items-center gap-2.5 sm:gap-3.5'>
+                    <button
+                        type="button"
+                        onClick={() => scrollToSection('home')}
+                        className='flex items-center space-x-2.5 group cursor-pointer'
+                    >
+                        <div className='w-9 h-9 bg-accent rounded-xl flex items-center justify-center shadow-[0_0_20px_rgb(var(--accent)/0.35)]'>
+                            <span className='text-accentContrast font-display font-extrabold text-sm tracking-tight'>JH</span>
+                        </div>
+                        <span className='font-display font-bold text-lg sm:text-xl text-white group-hover:text-accent transition-colors duration-200 whitespace-nowrap'>
+                            Jalal Hussain
+                        </span>
+                    </button>
+                    <ThemeSelector />
+                </div>
+
+                {/* Desktop Menu */}
+                <ul className='hidden md:flex items-center space-x-1 lg:space-x-2'>
+                    {NAV_ITEMS.map((item) => {
+                        const isActive = activeSection === item.id;
+                        return (
+                            <li key={item.id}>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollToSection(item.id)}
+                                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                                        isActive
+                                            ? 'text-accent bg-accent/10'
+                                            : 'text-gray-300 hover:text-white hover:bg-white/[0.04]'
+                                    }`}
+                                >
+                                    {item.label}
+                                </button>
+                            </li>
+                        );
+                    })}
+                    <li className='relative pl-2'>
+                        <Button
+                            href={RESUME_FILE}
+                            download={RESUME_NAME}
+                            size='nav'
+                            className='font-semibold'
+                        >
+                            <FaDownload className='text-xs' />
+                            Resume
+                        </Button>
+                        <div className='pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 flex flex-col items-center'>
+                            <FaHandPointUp className='text-accent text-lg animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.75)]' />
+                            <span className='text-[10px] text-accent font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
+                                Download
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+
+                {/* Mobile Menu Button */}
                 <button
                     type="button"
-                    onClick={() => scrollToSection('home')}
-                    className='flex items-center space-x-2.5 group cursor-pointer'
+                    onClick={handleClick}
+                    aria-label={nav ? 'Close navigation menu' : 'Open navigation menu'}
+                    className='md:hidden z-10 cursor-pointer p-2 rounded-lg hover:bg-white/5'
                 >
-                    <div className='w-10 h-10 bg-accent rounded-lg flex items-center justify-center shadow-[0_0_15px_rgb(var(--accent)/0.4)]'>
-                        <span className='text-accentContrast font-bold text-lg'>JH</span>
+                    <div className={`w-6 h-5 flex flex-col justify-between transition-all duration-300 ${nav ? 'rotate-90' : ''}`}>
+                        <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'rotate-45 translate-y-2' : ''}`}></span>
+                        <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'opacity-0' : ''}`}></span>
+                        <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? '-rotate-45 -translate-y-2' : ''}`}></span>
                     </div>
-                    <span className='font-bold text-lg sm:text-2xl text-white group-hover:text-accent transition-colors duration-300 whitespace-nowrap'>
-                        Jalal Hussain
-                    </span>
                 </button>
-                <ThemeSelector />
             </div>
-
-            {/* Desktop Menu */}
-            <ul className='hidden md:flex items-center space-x-7 lg:space-x-8'>
-                {NAV_ITEMS.map((item) => {
-                    const isActive = activeSection === item.id;
-                    return (
-                        <li key={item.id} className='relative group'>
-                            <button
-                                type="button"
-                                onClick={() => scrollToSection(item.id)}
-                                className={`transition-colors duration-300 font-medium ${
-                                    isActive ? 'text-accent' : 'text-gray-300 hover:text-accent'
-                                }`}
-                            >
-                                {item.label}
-                                <span
-                                    className={`absolute -bottom-1 left-0 h-0.5 bg-accent transition-all duration-300 ${
-                                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                                    }`}
-                                ></span>
-                            </button>
-                        </li>
-                    );
-                })}
-                <li className='relative'>
-                    <Button
-                        href={RESUME_FILE}
-                        download={RESUME_NAME}
-                        size='nav'
-                        className='font-medium'
-                    >
-                        <FaDownload className='text-sm' />
-                        Resume
-                    </Button>
-                    <div className='pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 flex flex-col items-center'>
-                        <FaHandPointUp className='text-accent text-xl animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.8)]' />
-                        <span className='text-[10px] text-accent font-semibold tracking-wide mt-0.5 whitespace-nowrap animate-pulse'>
-                            Download
-                        </span>
-                    </div>
-                </li>
-            </ul>
-
-            {/* Mobile Menu Button */}
-            <button
-                type="button"
-                onClick={handleClick}
-                aria-label={nav ? 'Close navigation menu' : 'Open navigation menu'}
-                className='md:hidden z-10 cursor-pointer p-2'
-            >
-                <div className={`w-6 h-5 flex flex-col justify-between transition-all duration-300 ${nav ? 'rotate-90' : ''}`}>
-                    <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'rotate-45 translate-y-2' : ''}`}></span>
-                    <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? 'opacity-0' : ''}`}></span>
-                    <span className={`w-full h-0.5 bg-white transition-all duration-300 ${nav ? '-rotate-45 -translate-y-2' : ''}`}></span>
-                </div>
-            </button>
 
             {/* Mobile Menu */}
             <div
-                className={`md:hidden fixed top-[80px] left-0 w-full h-[calc(100vh-80px)] bg-black/90 backdrop-blur-lg transition-transform duration-300 z-[9998] ${
+                className={`md:hidden fixed top-[76px] left-0 w-full h-[calc(100vh-76px)] bg-[#060913]/95 backdrop-blur-xl transition-transform duration-300 z-[9998] ${
                     nav ? 'translate-x-0' : 'translate-x-full'
                 }`}
             >
-                <div className='flex flex-col justify-center items-center h-full space-y-7'>
+                <div className='flex flex-col justify-center items-center h-full space-y-6'>
                     {NAV_ITEMS.map((item) => (
                         <button
                             key={item.id}
                             type="button"
                             onClick={() => scrollToSection(item.id)}
-                            className={`text-3xl transition-colors duration-300 font-medium ${
-                                activeSection === item.id ? 'text-accent' : 'text-gray-300 hover:text-accent'
+                            className={`text-2xl font-display font-semibold transition-colors duration-200 ${
+                                activeSection === item.id ? 'text-accent' : 'text-gray-300 hover:text-white'
                             }`}
                         >
                             {item.label}
                         </button>
                     ))}
-                    <div className='relative flex flex-col items-center mt-2'>
+                    <div className='relative flex flex-col items-center pt-2'>
                         <Button
                             href={RESUME_FILE}
                             download={RESUME_NAME}
-                            className='font-medium'
+                            className='font-semibold'
                         >
                             <FaDownload />
                             Download Resume
                         </Button>
-                        <FaHandPointUp className='text-accent text-3xl mt-3 animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.8)]' />
+                        <FaHandPointUp className='text-accent text-2xl mt-3 animate-finger-point drop-shadow-[0_0_8px_rgb(var(--accent)/0.75)]' />
                     </div>
                 </div>
             </div>

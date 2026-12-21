@@ -318,7 +318,7 @@ function AiAssistant() {
     return (
         <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9990]">
             {isOpen && (
-                <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[78vh] bg-[#050b14]/95 backdrop-blur-xl rounded-2xl border border-accent/40 shadow-[0_0_30px_rgb(var(--accent)/0.25)] flex flex-col overflow-hidden animate-fade-in-up">
+                <div className="mb-3 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[78vh] bg-[#060913]/95 backdrop-blur-xl rounded-2xl border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden animate-fade-in-up">
                     {/* Header */}
                     <div className="px-4 py-3 bg-black/60 border-b border-accent/25 flex items-center justify-between">
                         <div className="flex items-center gap-2.5">
@@ -711,7 +711,7 @@ function AiAssistant() {
                     type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
                     aria-label={isOpen ? 'Close AI Assistant' : 'Open AI Assistant'}
-                    className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-black/90 text-white border-2 border-accent shadow-[0_0_20px_rgb(var(--accent)/0.45)] hover:shadow-[0_0_30px_rgb(var(--accent)/0.75)] hover:scale-105 transition-all duration-300"
+                    className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0b1120]/95 backdrop-blur-md text-white border border-accent/60 shadow-[0_8px_28px_-6px_rgb(var(--accent)/0.45)] hover:border-accent hover:shadow-[0_12px_34px_-6px_rgb(var(--accent)/0.65)] hover:-translate-y-0.5 transition-all duration-200"
                 >
                     {isOpen ? (
                         <FaTimes className="text-accent text-lg" />

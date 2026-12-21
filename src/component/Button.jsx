@@ -1,19 +1,17 @@
-import React from 'react';
-
 const variants = {
     primary:
-        'bg-accent text-accentContrast hover:bg-accent/80 shadow-[0_0_15px_rgb(var(--accent)/0.4)] border border-transparent',
+        'bg-accent text-accentContrast hover:opacity-90 shadow-[0_8px_24px_-6px_rgb(var(--accent)/0.45)] border border-transparent',
     outline:
-        'border-2 border-accent/50 text-accent hover:bg-accent/10 hover:border-accent shadow-[0_0_10px_rgb(var(--accent)/0.2)]',
+        'border border-white/15 bg-white/[0.03] text-white hover:border-accent/70 hover:text-accent hover:bg-accent/10',
     dark:
-        'bg-gray-800 text-white hover:bg-gray-700 border border-accent/30 hover:border-accent shadow-[0_0_10px_rgb(var(--accent)/0.2)]',
+        'bg-white/[0.05] text-gray-200 hover:text-white hover:bg-white/[0.09] border border-white/10 hover:border-accent/40',
 };
 
 const sizes = {
-    sm: 'px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base',
-    md: 'px-6 sm:px-8 py-3 sm:py-4 text-sm sm:text-base',
-    lg: 'px-6 sm:px-8 md:px-10 py-3 sm:py-4 md:py-5 text-base sm:text-lg',
-    nav: 'px-6 py-2 text-sm sm:text-base',
+    sm: 'px-3.5 sm:px-4 py-2 sm:py-2.5 text-sm',
+    md: 'px-5 sm:px-7 py-2.5 sm:py-3.5 text-sm sm:text-base',
+    lg: 'px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base',
+    nav: 'px-4 py-2 text-sm',
 };
 
 function Button({
@@ -32,9 +30,9 @@ function Button({
     ...props
 }) {
     const baseClasses = [
-        'inline-flex items-center justify-center gap-2 rounded-lg font-semibold',
-        'transition-all duration-300 transform hover:scale-105',
-        'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100',
+        'inline-flex items-center justify-center gap-2 rounded-xl font-semibold tracking-tight',
+        'transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0',
+        'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0',
         variants[variant] || variants.primary,
         sizes[size] || sizes.md,
         fullWidth ? 'w-full' : '',
