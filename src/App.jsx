@@ -8,13 +8,15 @@ import Skills from './component/Skills';
 import Experience from './component/Experience';
 import Footer from './component/Footer';
 import AiAssistant from './component/AiAssistant';
+import ThreeBackground from './component/ThreeBackground';
 
 function App() {
   return (
-    <div className="App">
+    <div className="App relative">
+      <ThreeBackground />
       <Navbar />
       <SocialSidebar />
-      <main>
+      <main className="relative z-10">
         <Home />
         <About />
         <Skills />

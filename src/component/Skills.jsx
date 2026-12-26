@@ -7,6 +7,7 @@ import Tailwind from '../assets/TailWind.png';
 import Postgres from '../assets/Postgres.png';
 import ReactIcon from '../assets/React.png';
 import { FaCode, FaDatabase, FaTools } from 'react-icons/fa';
+import ThreeGemOrb from './ThreeGemOrb';
 
 function Skills() {
     const skillCategories = [
@@ -122,17 +123,23 @@ function Skills() {
                         </div>
                     </div>
 
-                    <div className='lg:col-span-4 bg-white/[0.03] backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col justify-between'>
+                    <div className='lg:col-span-4 bg-white/[0.03] backdrop-blur-md rounded-2xl p-6 border border-white/10 flex flex-col justify-between gap-4'>
                         <div>
-                            <h3 className='font-display text-lg sm:text-xl font-bold text-white mb-2'>
-                                Currently Exploring
-                            </h3>
-                            <p className='text-gray-400 text-xs sm:text-sm leading-relaxed mb-5'>
-                                Expanding into modern React meta-frameworks, cloud deployment, and schema-driven APIs.
+                            <div className='flex items-center justify-between mb-2'>
+                                <h3 className='font-display text-lg sm:text-xl font-bold text-white'>
+                                    Currently Exploring
+                                </h3>
+                                <span className='text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent/10 text-accent border border-accent/25'>
+                                    Interactive 3D
+                                </span>
+                            </div>
+                            <p className='text-gray-400 text-xs sm:text-sm leading-relaxed'>
+                                Expanding into WebGL / Three.js, modern React meta-frameworks, and cloud deployment. Drag the 3D gem below.
                             </p>
                         </div>
+                        <ThreeGemOrb className='w-full h-36 rounded-xl bg-white/[0.02] border border-white/[0.06]' />
                         <div className='flex flex-wrap gap-2'>
-                            {['Next.js', 'AWS', 'Docker', 'GraphQL'].map((tech) => (
+                            {['Three.js', 'Next.js', 'AWS', 'Docker', 'GraphQL'].map((tech) => (
                                 <span
                                     key={tech}
                                     className='px-3.5 py-1.5 rounded-xl bg-white/[0.04] text-gray-200 border border-white/10 hover:border-accent/50 hover:text-accent transition-colors duration-200 text-xs sm:text-sm font-mono'
